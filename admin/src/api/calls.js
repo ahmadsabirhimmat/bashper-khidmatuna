@@ -5,3 +5,9 @@ export const fetchCallEvents = (filters = {}, options = {}) =>
     query: filters,
     ...options,
   });
+
+export const deleteAllCallEvents = (options = {}) =>
+  apiRequest('/api/calls', {
+    method: 'DELETE',
+    ...options,
+  });

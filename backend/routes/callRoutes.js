@@ -1,6 +1,6 @@
 const express = require('express');
 const { body } = require('express-validator');
-const { createCallEvent, listCallEvents } = require('../controllers/callController');
+const { createCallEvent, listCallEvents, deleteAllCallEvents } = require('../controllers/callController');
 const { optionalAuthenticate, authenticate, authorizeRoles } = require('../middleware/authMiddleware');
 const { SERVICE_TYPES } = require('../data/serviceTypes');
 
@@ -25,5 +25,6 @@ router.post(
 );
 
 router.get('/', authenticate, authorizeRoles('admin'), listCallEvents);
+router.delete('/', authenticate, authorizeRoles('admin'), deleteAllCallEvents);
 
 module.exports = router;

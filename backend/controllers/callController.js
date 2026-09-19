@@ -89,7 +89,21 @@ const listCallEvents = async (req, res) => {
   }
 };
 
+const deleteAllCallEvents = async (req, res) => {
+  try {
+    const result = await CallEvent.deleteMany({});
+    res.json({
+      message: 'Call log history deleted',
+      deletedCount: result.deletedCount || 0,
+    });
+  } catch (error) {
+    console.error('Delete call events error:', error.message);
+    res.status(500).json({ message: 'Unable to delete call log' });
+  }
+};
+
 module.exports = {
   createCallEvent,
   listCallEvents,
+  deleteAllCallEvents,
 };

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import EmptyState from '../components/common/EmptyState.jsx';
-import { fetchCallEvents } from '../api/calls.js';
+import { deleteAllCallEvents, fetchCallEvents } from '../api/calls.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useDesktopTable } from '../hooks/useDesktopTable.js';
 
@@ -34,6 +34,7 @@ const CallsPage = () => {
   const [filters, setFilters] = useState({ search: '', serviceType: '' });
   const [events, setEvents] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isClearing, setIsClearing] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -65,6 +66,22 @@ const CallsPage = () => {
 
   const resetFilters = () => setFilters({ search: '', serviceType: '' });
 
+  const handleDeleteAll = async () => {
+    if (!events.length || isClearing) return;
+    const confirmed = window.confirm(t('deleteAllCallsConfirm'));
+    if (!confirmed) return;
+    setIsClearing(true);
+    setError(null);
+    try {
+      await deleteAllCallEvents();
+      setEvents([]);
+    } catch (err) {
+      setError(err.message || t('deleteAllCallsError'));
+    } finally {
+      setIsClearing(false);
+    }
+  };
+
   const callerName = (event) => {
     if (event.callerName?.trim()) return event.callerName;
     if (event.callerEmail?.trim()) return event.callerEmail;
@@ -79,7 +96,17 @@ const CallsPage = () => {
             <p className="panel__eyebrow">{t('callsEyebrow')}</p>
             <h3>{t('callsTitle')}</h3>
           </div>
-          <p>{t('callsCount', { count: callCount })}</p>
+          <div className="panel__header-actions">
+            <p>{t('callsCount', { count: callCount })}</p>
+            <button
+              type="button"
+              className="ghost danger"
+              onClick={handleDeleteAll}
+              disabled={!events.length || isLoading || isClearing}
+            >
+              {isClearing ? t('deletingCalls') : t('deleteAllCalls')}
+            </button>
+          </div>
         </div>
         <p className="panel__description">{t('callsHint')}</p>
         <div className="filter-grid">
