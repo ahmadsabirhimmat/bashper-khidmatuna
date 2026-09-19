@@ -24,8 +24,18 @@ export const SignUp = () => {
     const [formData, setFormData] = useState(initialForm);
     const [submitting, setSubmitting] = useState(false);
     const [feedback, setFeedback] = useState("");
+    const [feedbackTone, setFeedbackTone] = useState("error");
     const [legalAccepted, setLegalAccepted] = useState(false);
+    const showError = (message) => {
+        setFeedbackTone("error");
+        setFeedback(message);
+    };
+    const showSuccess = (message) => {
+        setFeedbackTone("success");
+        setFeedback(message);
+    };
     const handleGoogleError = useCallback((message) => {
+        setFeedbackTone("error");
         setFeedback(message);
     }, []);
     const { googleBusy, startGoogle } = useGoogleLogin({
@@ -48,7 +58,7 @@ export const SignUp = () => {
     const handleSubmit = async (event) => {
         event.preventDefault();
         if (formData.password !== formData.confirmPassword) {
-            setFeedback(translate("Passwords do not match", "پټنومونه سره سمون نه خوري"));
+            showError(translate("Passwords do not match", "پټنومونه سره سمون نه خوري"));
             return;
         }
         setSubmitting(true);
@@ -73,18 +83,18 @@ export const SignUp = () => {
                 return;
             }
             persistSession(response.token, response.user);
-            setFeedback(translate("Account created. Redirecting...", "حساب جوړ شو. لېږد روان دی..."));
+            showSuccess(translate("Account created. Redirecting...", "حساب جوړ شو. لېږد روان دی..."));
             setTimeout(() => navigate("/"), 600);
         } catch (err) {
             if (err?.status === 409) {
-                setFeedback(
+                showError(
                     translate(
                         "This email is already registered. Please sign in instead.",
                         "دا بریښنالیک لا دمخه ثبت شوی. مهرباني وکړئ ننوتل وکړئ."
                     )
                 );
             } else {
-                setFeedback(err.message || translate("Unable to create account", "حساب جوړ نه شو"));
+                showError(err.message || translate("Unable to create account", "حساب جوړ نه شو"));
             }
         } finally {
             setSubmitting(false);
@@ -234,7 +244,7 @@ export const SignUp = () => {
                         waitingLabel={translate("Signing in with Google...", "د ګوګل له لارې ننوتل کېږي...")}
                         onClick={() => {
                             if (!legalAccepted) {
-                                setFeedback(
+                                showError(
                                     translate(
                                         "Accept the privacy policy and terms before continuing with Google.",
                                         "مخکې له ګوګل څخه د محرمیت تګلاره او شرطونه ومنئ."
@@ -246,7 +256,13 @@ export const SignUp = () => {
                         }}
                     />
                     {feedback && (
-                        <p className="mt-4 text-center text-sm text-slate-500">{feedback}</p>
+                        <p
+                            className={`mt-4 text-center text-sm font-medium ${
+                                feedbackTone === "error" ? "text-red-600" : "text-emerald-600"
+                            }`}
+                        >
+                            {feedback}
+                        </p>
                     )}
                     <p className="mt-6 text-center text-sm text-slate-500">
                         {translate("Already have access?", "لا دمخه لاس رسی لرئ؟")} {" "}

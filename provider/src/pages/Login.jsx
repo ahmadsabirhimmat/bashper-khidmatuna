@@ -15,7 +15,17 @@ export const Login = () => {
     const [formData, setFormData] = useState({ email: "", password: "" });
     const [submitting, setSubmitting] = useState(false);
     const [feedback, setFeedback] = useState("");
+    const [feedbackTone, setFeedbackTone] = useState("error");
+    const showError = (message) => {
+        setFeedbackTone("error");
+        setFeedback(message);
+    };
+    const showSuccess = (message) => {
+        setFeedbackTone("success");
+        setFeedback(message);
+    };
     const handleGoogleError = useCallback((message) => {
+        setFeedbackTone("error");
         setFeedback(message);
     }, []);
     const { googleBusy, startGoogle } = useGoogleLogin({
@@ -50,7 +60,7 @@ export const Login = () => {
                 return;
             }
             if (response?.user?.role && response.user.role !== "provider") {
-                setFeedback(
+                showError(
                     translate(
                         "Use the mobile app to sign in with this email, or create a provider account.",
                         "د دې بریښنالیک لپاره موبایل اپ وکاروئ، یا د چمتو کوونکي حساب جوړ کړئ."
@@ -59,10 +69,10 @@ export const Login = () => {
                 return;
             }
             persistSession(response.token, response.user);
-            setFeedback(translate("Welcome back. Redirecting...", "بیا ښه راغلاست. ستاسې لاره برابریږي..."));
+            showSuccess(translate("Welcome back. Redirecting...", "بیا ښه راغلاست. ستاسې لاره برابریږي..."));
             setTimeout(() => navigate("/"), 600);
         } catch (err) {
-            setFeedback(err.message || translate("Invalid credentials", "تصدیق ناسم دی"));
+            showError(err.message || translate("Invalid credentials", "تصدیق ناسم دی"));
         } finally {
             setSubmitting(false);
         }
@@ -146,7 +156,13 @@ export const Login = () => {
                         onClick={startGoogle}
                     />
                     {feedback && (
-                        <p className="mt-4 text-center text-sm text-slate-500">{feedback}</p>
+                        <p
+                            className={`mt-4 text-center text-sm font-medium ${
+                                feedbackTone === "error" ? "text-red-600" : "text-emerald-600"
+                            }`}
+                        >
+                            {feedback}
+                        </p>
                     )}
                     <p className="mt-6 text-center text-sm text-slate-500">
                         {translate("Need a secure account?", "امن حساب ته اړتیا لرئ؟")} {" "}
