@@ -1,12 +1,17 @@
 import { copyFileSync, existsSync } from "node:fs";
 
-const htmlFile = "dist/delete-account.html";
-const prettyPath = "dist/delete-account";
+const pages = [
+  ["dist/delete-account.html", "dist/delete-account"],
+  ["dist/privacy.html", "dist/privacy"],
+  ["dist/terms.html", "dist/terms"],
+];
 
-if (!existsSync(htmlFile)) {
-  throw new Error(`${htmlFile} was not produced by the Vite build.`);
-}
+pages.forEach(([htmlFile, prettyPath]) => {
+  if (!existsSync(htmlFile)) {
+    throw new Error(`${htmlFile} was not produced by the Vite build.`);
+  }
+  // Render serves the extensionless file at the public path with HTTP 200.
+  copyFileSync(htmlFile, prettyPath);
+});
 
-// Render serves this file at /delete-account with HTTP 200 (not 404.html).
-copyFileSync(htmlFile, prettyPath);
-console.log("Published static delete-account page for Play Console.");
+console.log("Published static privacy, terms, and delete-account pages.");

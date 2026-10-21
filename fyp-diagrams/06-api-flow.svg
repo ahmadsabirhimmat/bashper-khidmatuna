@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1180" viewBox="0 0 1100 1180">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="550" y="32" text-anchor="middle" fill="#ecfdf5" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Typical API Request and Response Flow</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <line x1="550" y1="122" x2="550" y2="148" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="212" x2="550" y2="236" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<path d="M 550 314 L 550 332 L 190 332 L 190 350" fill="none" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><text x="198" y="328" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">Write</text>
+<line x1="550" y1="314" x2="550" y2="350" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="539.8" y="314" width="30.4" height="16" rx="4" fill="#000000"/>
+       <text x="550" y="326" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">GET</text>
+<line x1="340" y1="385" x2="360" y2="385" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="420" x2="550" y2="460" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="524" x2="550" y2="550" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="614" x2="550" y2="638" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<path d="M 550 716 L 550 733 L 190 733 L 190 750" fill="none" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><text x="198" y="729" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">Yes</text>
+<line x1="550" y1="716" x2="550" y2="750" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="543.2" y="715" width="23.6" height="16" rx="4" fill="#000000"/>
+       <text x="550" y="727" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">No</text>
+<line x1="340" y1="782" x2="360" y2="782" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="814" x2="550" y2="850" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="946" x2="550" y2="990" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="1054" x2="550" y2="1080" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<g>
+      <rect x="360" y="58" width="380" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="86" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">1. User action</text>
+<text x="550" y="104" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">screen or page</text>
+    </g>
+<g>
+      <rect x="360" y="148" width="380" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="176" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">2. Client apiRequest helper</text>
+<text x="550" y="194" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">mobile or website</text>
+    </g>
+<g>
+      <polygon points="550,236 730,275 550,314 370,275" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="550" y="279" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Need CSRF?</text>
+    </g>
+<g>
+      <rect x="40" y="350" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="378" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">GET /api/csrf-token</text>
+<text x="190" y="396" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">POST / PUT / PATCH / DELETE</text>
+    </g>
+<g>
+      <rect x="360" y="350" width="380" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="378" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">3. Build HTTP request</text>
+<text x="550" y="396" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">JSON + Bearer JWT + optional CSRF</text>
+    </g>
+<g>
+      <rect x="360" y="460" width="380" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="497" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">4. Express global middleware</text>
+    </g>
+<g>
+      <rect x="360" y="550" width="380" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="587" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">5. Match route</text>
+    </g>
+<g>
+      <polygon points="550,638 730,677 550,716 370,677" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="550" y="681" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Auth required?</text>
+    </g>
+<g>
+      <rect x="40" y="750" width="300" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="787" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">authenticate / roles</text>
+    </g>
+<g>
+      <rect x="360" y="750" width="380" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="787" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">6. Controller business rule</text>
+    </g>
+<g>
+      <ellipse cx="550" cy="864" rx="140" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <rect x="410" y="864" width="280" height="68" fill="#0b3d1c"/>
+      <ellipse cx="550" cy="932" rx="140" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="410" y1="864" x2="410" y2="932" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="690" y1="864" x2="690" y2="932" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="550" y="900" text-anchor="middle" fill="#86efac" font-size="15" font-weight="700" font-family="Segoe UI, Arial, sans-serif">7. MongoDB</text>
+      <text x="550" y="918" text-anchor="middle" fill="#86efac" font-size="12" font-family="Segoe UI, Arial, sans-serif">Mongoose query</text>
+    </g>
+<g>
+      <rect x="360" y="990" width="380" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="1018" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">8. JSON response</text>
+<text x="550" y="1036" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">status + data or error</text>
+    </g>
+<g>
+      <rect x="360" y="1080" width="380" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="1117" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">9. Update UI / cache</text>
+    </g>
+</svg>

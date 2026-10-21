@@ -1,3 +1,20 @@
+/**
+ * This file provides constant data options for use in the provider application.
+ * 
+ * 1. SERVICE_TYPES: An array of objects representing different emergency and service types.
+ *    - Each service has a unique `value` key.
+ *    - Each service provides translations for English (`en`), Pashto (`ps`), and Dari (`dr`).
+ * 
+ * 2. KANDAHAR_DISTRICTS: An array listing all districts in Kandahar province.
+ *    - Each element is a district name in English.
+ * 
+ * 3. DISTRICT_LABELS: An object mapping district names to their translations in English (`en`), Pashto (`ps`), and Dari (`dr`).
+ *    - Keys match district names in KANDAHAR_DISTRICTS.
+ *    - Values are objects with translations for displaying district names in multiple languages.
+ *
+ * This data can be used throughout the application for forms, service filtering, multi-language UI, etc.
+ */
+
 export const SERVICE_TYPES = [
   { value: "police", en: "Police", ps: "پولیس", dr: "پولیس" },
   { value: "ambulance", en: "Ambulance", ps: "امبولانس", dr: "امبولانس" },
@@ -49,6 +66,14 @@ export const DISTRICT_LABELS = {
   Arghistan: { en: "Arghistan", ps: "ارغستان", dr: "ارغستان" },
 };
 
+
+// This function, districtLabel, is used to get the display label for a given district name in the specified language.
+// It takes two arguments:
+//   - district: the name of the district (as a string)
+//   - language: the preferred language code ('en' for English, 'ps' for Pashto, 'dr' for Dari), defaulting to 'en'
+// The function returns the district label in the requested language if available. 
+// If no matching label is found for the specified language, it falls back to English.
+// If no district is provided or the district is not recognized, it returns an empty string or the district name itself.
 export const districtLabel = (district, language = "en") => {
   if (!district) return "";
   const entry = DISTRICT_LABELS[district];

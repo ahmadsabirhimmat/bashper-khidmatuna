@@ -1,3 +1,6 @@
+// HQ block on the provider website footer (SiteContact key provider-contact).
+// This is NOT Benawa about text — that lives in policyController (key benawa-university).
+
 const SiteContact = require('../models/SiteContact');
 
 const CONTACT_KEY = 'provider-contact';
@@ -54,6 +57,7 @@ const DEFAULT_CONTACT = {
   },
 };
 
+// Called at API boot and on GET/PUT. Creates the HQ document if Mongo has none.
 const ensureSiteContact = async () => {
   const existing = await SiteContact.findOne({ key: CONTACT_KEY });
   if (!existing) {
@@ -78,6 +82,7 @@ const ensureSiteContact = async () => {
   return existing;
 };
 
+// GET /api/site/contact — provider footer (no JWT).
 const getSiteContact = async (req, res) => {
   try {
     const contact = await ensureSiteContact();
@@ -88,12 +93,14 @@ const getSiteContact = async (req, res) => {
   }
 };
 
+// Keep en / ps / dr together; fall back to the saved value if a language is missing.
 const normalizeLocalized = (value = {}, fallback = {}) => ({
   en: typeof value.en === 'string' ? value.en.trim() : fallback.en || '',
   ps: typeof value.ps === 'string' ? value.ps.trim() : fallback.ps || '',
   dr: typeof value.dr === 'string' ? value.dr.trim() : fallback.dr || '',
 });
 
+// PUT /api/site/contact — admin edits HQ phone/email/address (en, ps, dr).
 const updateSiteContact = async (req, res) => {
   try {
     const current = await ensureSiteContact();

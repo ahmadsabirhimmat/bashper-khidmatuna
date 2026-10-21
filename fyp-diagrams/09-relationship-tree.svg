@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="550" y="32" text-anchor="middle" fill="#ecfdf5" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Part 5.2 — Actual database relationships</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <text x="550" y="580" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Segoe UI, Arial, sans-serif">Solid = Mongoose ref. Dashed = logical only. imageData lives on the listing document. CallEvent.contactId is a String, not a ref.</text>
+<line x1="550" y1="156" x2="190" y2="250" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="315.6" y="185" width="118.8" height="16" rx="4" fill="#000000"/>
+       <text x="370" y="197" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">owns (1-to-many)</text>
+<line x1="550" y1="156" x2="550" y2="250" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="502.4" y="185" width="105.2" height="16" rx="4" fill="#000000"/>
+       <text x="550" y="197" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">may log a call</text>
+<line x1="550" y1="156" x2="910" y2="250" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="679" y="185" width="112" height="16" rx="4" fill="#000000"/>
+       <text x="730" y="197" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">matched for OTP</text>
+<line x1="190" y1="340" x2="190" y2="430" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/><rect x="125.4" y="367" width="139.2" height="16" rx="4" fill="#000000"/>
+       <text x="190" y="379" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">merged in directory</text>
+<g>
+      <rect x="400" y="70" width="300" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="98" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">User</text>
+<text x="550" y="116" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">collection: users</text>
+    </g>
+<g>
+      <rect x="40" y="250" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="278" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">ProviderProfile</text>
+<text x="190" y="296" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">owner ObjectId  |  required ref</text>
+    </g>
+<g>
+      <rect x="400" y="250" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="278" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">CallEvent</text>
+<text x="550" y="296" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">caller ObjectId  |  optional ref</text>
+    </g>
+<g>
+      <rect x="760" y="250" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="910" y="278" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">EmailOtp</text>
+<text x="910" y="296" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">email + role  |  NOT a ref</text>
+    </g>
+<g>
+      <rect x="40" y="430" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="458" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">CriticalContact</text>
+<text x="190" y="476" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">119 / 102  |  no owner</text>
+    </g>
+<g>
+      <rect x="400" y="430" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="458" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Policy</text>
+<text x="550" y="476" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">unique key  |  no user ref</text>
+    </g>
+<g>
+      <rect x="760" y="430" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="910" y="458" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">SiteContact</text>
+<text x="910" y="476" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">unique key  |  no user ref</text>
+    </g>
+</svg>

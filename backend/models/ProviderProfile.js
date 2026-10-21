@@ -47,4 +47,40 @@ providerSchema.set('toObject', {
   },
 });
 
+// Think of a listing as a folder.
+
+// Inside the folder there is:
+
+// name, phone, district (small text)
+// imageUrl — the address of the photo, like /uploads/123.jpg
+// imageData — the whole photo file (thousands of numbers, the actual image)
+// The phone and websites only need the address. They then open https://…/uploads/123.jpg to see the picture.
+
+// If the API put imageData in the hospital list JSON, every hospital would send a huge blob of binary data. Slow, ugly, and useless for the list screen.
+
+// What this code does
+
+// When Express is about to send a listing as JSON (or when the code turns the listing into a normal object), Mongoose runs this small function:
+
+// If imageData is on this object, delete it from the copy we send.
+
+// The photo is still saved in Mongo. You only hide it from the response.
+
+// Before (what you do not want to send):
+
+// {
+//   "organizationName": "City Hospital",
+//   "imageUrl": "/uploads/123.jpg",
+//   "imageData": "<megabytes of image bytes>"
+// }
+// After this transform:
+
+// {
+//   "organizationName": "City Hospital",
+//   "imageUrl": "/uploads/123.jpg"
+// }
+// toJSON = when turning into JSON for res.json.
+// toObject = when turning into a plain JavaScript object.
+// Same delete, two cases.
+// Viva line: “imageUrl is the link we show in the API. imageData is the photo stored in Mongo so it is not lost on Render. Lists never include imageData.”
 module.exports = mongoose.model('ProviderProfile', providerSchema);

@@ -1,3 +1,5 @@
+// “Five counters, same 15-minute window. 400 for all traffic, 80 for CSRF tickets, 20 for login, 12 for OTP, 80 for writes. Over the number → 429.”
+// Five counters, same 15-minute window. 400 for all traffic, 80 for CSRF tickets, 20 for login, 12 for OTP, 80 for writes. Over the number → 429.
 const { rateLimit } = require('express-rate-limit');
 
 const jsonMessage = (message) => ({ message });
@@ -7,6 +9,7 @@ const apiLimiter = rateLimit({
   limit: 400,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
+  // Do not count CORS preflight or server health checks toward the 400 limit.
   skip: (req) => req.method === 'OPTIONS' || req.path === '/health',
   message: jsonMessage('Too many requests. Please wait a few minutes and try again.'),
 });
@@ -16,6 +19,8 @@ const csrfTokenLimiter = rateLimit({
   limit: 80,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
+  // Do not count CORS preflight or server health checks toward the 80 limit.
+  skip: (req) => req.method === 'OPTIONS' || req.path === '/health',
   message: jsonMessage('Too many CSRF token requests. Please wait and try again.'),
 });
 

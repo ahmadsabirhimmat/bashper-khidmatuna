@@ -1,3 +1,6 @@
+// Provider listings (ProviderProfile). Provider site creates/edits own rows.
+// Admin lists everyone and PATCH status. Phone never calls this file — it uses directory.
+
 const { validationResult } = require('express-validator');
 const ProviderProfile = require('../models/ProviderProfile');
 const {
@@ -6,6 +9,7 @@ const {
   deleteUploadedFile,
 } = require('../middleware/uploadMiddleware');
 
+// Admin/provider list filters. Unlike directory, this does NOT force status=approved.
 const buildFilters = (query) => {
   const filters = {};
   if (query.serviceType) {
@@ -31,6 +35,7 @@ const formatValidationErrors = (errors) => {
   };
 };
 
+// JSON for the client. imageData (raw bytes) is stripped — clients get imageUrl only.
 const serializeProvider = (provider, req) => {
   const doc = typeof provider.toObject === 'function' ? provider.toObject() : { ...provider };
   delete doc.imageData;
@@ -40,6 +45,7 @@ const serializeProvider = (provider, req) => {
   };
 };
 
+// Copy Multer memory file onto the listing (Mongo imageData + public /uploads/ path).
 const applyUploadedImage = (target, file) => {
   const stored = buildStoredImage(file);
   if (!stored) {
@@ -51,6 +57,7 @@ const applyUploadedImage = (target, file) => {
   return true;
 };
 
+// POST /api/providers — new listing. Provider is forced pending. Admin may set approved.
 const createProviderProfile = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -66,6 +73,7 @@ const createProviderProfile = async (req, res) => {
     const requesterRole = req.user?.role || 'provider';
     const allowedStatuses = ['pending', 'approved', 'rejected'];
     const requestedStatus = allowedStatuses.includes(req.body.status) ? req.body.status : undefined;
+    // Citizen must not see a new clinic until an admin reviews it.
     const initialStatus = requesterRole === 'admin' ? requestedStatus || 'approved' : 'pending';
 
     const payload = {
@@ -97,6 +105,7 @@ const createProviderProfile = async (req, res) => {
   }
 };
 
+// GET /api/providers — admin: every listing (pending + approved + rejected).
 const getProviders = async (req, res) => {
   try {
     const filters = buildFilters(req.query);
@@ -108,9 +117,11 @@ const getProviders = async (req, res) => {
   }
 };
 
+// GET /api/providers/mine — provider dashboard: only listings I own.
 const getMyProviders = async (req, res) => {
   try {
     const filters = buildFilters(req.query);
+    // Admin may pass ownerId; a provider always sees only their own rows.
     if (req.user.role === 'admin' && req.query.ownerId) {
       filters.owner = req.query.ownerId;
     } else {
@@ -125,6 +136,7 @@ const getMyProviders = async (req, res) => {
   }
 };
 
+// GET /api/providers/:id — owner or admin. Provider cannot open someone else's listing.
 const getProviderById = async (req, res) => {
   try {
     const provider = await ProviderProfile.findById(req.params.id);
@@ -143,6 +155,7 @@ const getProviderById = async (req, res) => {
   }
 };
 
+// PUT /api/providers/:id — owner or admin. Photo replace/remove; bytes stay in Mongo.
 const updateProvider = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -181,6 +194,7 @@ const updateProvider = async (req, res) => {
     };
 
     if (req.file) {
+      // New photo: replace old file + store bytes on the document.
       deleteUploadedFile(provider.imageUrl);
       applyUploadedImage(updates, req.file);
     } else if (req.body.removeImage === 'true') {
@@ -197,7 +211,7 @@ const updateProvider = async (req, res) => {
 
     const mongoUpdate = { $set: updates };
     if (!req.file && req.body.removeImage === 'true') {
-      mongoUpdate.$unset = { imageData: 1 };
+      mongoUpdate.$unset = { imageData: 1 }; // drop photo bytes from Mongo too
     }
 
     const updated = await ProviderProfile.findByIdAndUpdate(req.params.id, mongoUpdate, {
@@ -212,6 +226,7 @@ const updateProvider = async (req, res) => {
   }
 };
 
+// DELETE /api/providers/:id — owner or admin. Removes the listing (not the User account).
 const deleteProvider = async (req, res) => {
   try {
     const provider = await ProviderProfile.findById(req.params.id);
@@ -235,6 +250,8 @@ const deleteProvider = async (req, res) => {
   }
 };
 
+// PATCH /api/providers/:id/status — admin only: approved | rejected | pending.
+// Approved listings then appear in directoryController for the phone.
 const reviewProviderStatus = async (req, res) => {
   const { status } = req.body;
   if (!['approved', 'rejected', 'pending'].includes(status)) {

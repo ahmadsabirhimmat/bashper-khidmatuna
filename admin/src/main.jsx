@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext.jsx'
 import { LanguageProvider } from './context/LanguageContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 
+// Mounts the admin app into #root with theme, language, and auth providers.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider>

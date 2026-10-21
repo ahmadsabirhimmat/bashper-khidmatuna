@@ -16,6 +16,7 @@ import CriticalContactsPage from './pages/CriticalContacts.jsx';
 import NotFoundPage from './pages/NotFound.jsx';
 import './App.css';
 
+// Top-level router that maps public auth pages and the protected admin dashboard routes.
 const App = () => (
   <BrowserRouter>
     <Routes>

@@ -1,0 +1,82 @@
+{
+  "expo": {
+    "name": "Bashper Khidmatuna",
+    "slug": "bashper-khidmatuna",
+    "owner": "sabirhimmatts-team",
+    "version": "1.1.7",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "bashperkhidmatuna",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "af.bashper.khidmatuna",
+      "buildNumber": "8",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIViewControllerBasedStatusBarAppearance": true,
+        "NSLocationWhenInUseUsageDescription": "Bashper Khidmatuna uses your location only while the app is open, to sort emergency contacts by the nearest Kandahar district. Location is optional."
+      }
+    },
+    "android": {
+      "package": "af.bashper.khidmatuna",
+      "versionCode": 8,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B254A",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "softwareKeyboardLayoutMode": "resize",
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B254A",
+          "dark": {
+            "image": "./assets/images/splash-icon.png",
+            "backgroundColor": "#0B254A"
+          }
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Bashper Khidmatuna uses your location only while the app is open, to sort emergency contacts by the nearest Kandahar district. Location is optional.",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      "@react-native-google-signin/google-signin",
+      "expo-image",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6bd1f059-45eb-4a95-811f-400dc8cbfe40"
+      },
+      "privacyUrl": "https://bashperkhidmatuna-provider.onrender.com/privacy",
+      "termsUrl": "https://bashperkhidmatuna-provider.onrender.com/terms",
+      "deleteAccountUrl": "https://bashperkhidmatuna-provider.onrender.com/delete-account"
+    }
+  }
+}

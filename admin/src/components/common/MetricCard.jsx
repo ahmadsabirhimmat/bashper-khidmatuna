@@ -1,3 +1,4 @@
+// Compact dashboard metric tile for overview stats: title, value, optional subtitle, delta, and footer.
 const MetricCard = ({
   title,
   value,

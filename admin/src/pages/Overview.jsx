@@ -6,6 +6,7 @@ import { fetchCriticalContacts } from '../api/criticalContacts.js';
 import { fetchProviders } from '../api/providers.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
+// Normalizes provider or critical-contact API payloads into a plain array.
 const asList = (payload) => {
     if (Array.isArray(payload)) {
         return payload;
@@ -19,11 +20,16 @@ const asList = (payload) => {
     return [];
 };
 
+// Dashboard home showing provider/critical metrics and recent provider activity.
 const OverviewPage = () => {
     const { t, tService, tStatus, dateLocale } = useLanguage();
+    // Full provider roster used for totals and the recent-activity list.
     const [providers, setProviders] = useState([]);
+    // Critical hotlines count used in the metrics strip.
     const [criticalContacts, setCriticalContacts] = useState([]);
+    // True while providers and critical contacts are loading.
     const [isLoading, setIsLoading] = useState(true);
+    // Error message when the dashboard data fetch fails.
     const [error, setError] = useState(null);
 
     useEffect(() => {
@@ -53,6 +59,7 @@ const OverviewPage = () => {
         return () => controller.abort();
     }, [t]);
 
+    // Formats a provider updatedAt timestamp for the activity timeline.
     const formatDate = (value) =>
         value
             ? new Intl.DateTimeFormat(dateLocale, {
@@ -62,6 +69,7 @@ const OverviewPage = () => {
               }).format(new Date(value))
             : '—';
 
+    // Derived counts and the five most recently updated providers for the UI.
     const providerStats = useMemo(() => {
         const approved = providers.filter((item) => item.status === 'approved');
         const pending = providers.filter((item) => item.status === 'pending');

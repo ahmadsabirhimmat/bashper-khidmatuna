@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { fetchSiteContact, updateSiteContact } from '../api/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
+// Builds an empty English / Pashto / Dari string map for localized site-contact fields.
 const emptyLocalized = () => ({ en: '', ps: '', dr: '' });
 
+// Default blank form shape for the site contact CMS page.
 const emptyForm = {
   title: emptyLocalized(),
   subtitle: emptyLocalized(),
@@ -19,6 +21,7 @@ const emptyForm = {
   officeHours: emptyLocalized(),
 };
 
+// Renders EN/PS/DR text inputs for one localized site-contact label or address field.
 const LocalizedFields = ({ label, name, values, onChange }) => (
   <fieldset className="site-contact-fieldset">
     <legend>{label}</legend>
@@ -39,12 +42,18 @@ const LocalizedFields = ({ label, name, values, onChange }) => (
   </fieldset>
 );
 
+// CMS editor for the public site contact page (phones, email, address, office hours).
 const SiteContactPage = () => {
   const { t } = useLanguage();
+  // Full site-contact document currently being edited.
   const [form, setForm] = useState(emptyForm);
+  // True while the site contact document is loading.
   const [loading, setLoading] = useState(true);
+  // True while a save request is in flight.
   const [saving, setSaving] = useState(false);
+  // Error message from load, validation, or save failures.
   const [error, setError] = useState('');
+  // Success message after the document is saved.
   const [success, setSuccess] = useState('');
 
   useEffect(() => {
@@ -82,6 +91,7 @@ const SiteContactPage = () => {
     return () => controller.abort();
   }, [t]);
 
+  // Updates one language value inside a localized form field.
   const handleLocalizedChange = (field, lang, value) => {
     setForm((prev) => ({
       ...prev,
@@ -92,17 +102,20 @@ const SiteContactPage = () => {
     }));
   };
 
+  // Syncs a plain (non-localized) input like phone or email into form state.
   const handleSimpleChange = (event) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Validates email and saves the site contact document to the API.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setSaving(true);
     setError('');
     setSuccess('');
 
+    // Trimmed support email used for a simple presence-of-@ validation before save.
     const emailValue = (form.email || '').trim();
     if (!emailValue.includes('@')) {
       setSaving(false);

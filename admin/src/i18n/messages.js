@@ -1,3 +1,4 @@
+// Localized display names for each provider service type (en, ps, dr).
 export const SERVICE_LABELS = {
   police: { en: 'Police', ps: 'پولیس', dr: 'پولیس' },
   ambulance: { en: 'Ambulance', ps: 'امبولانس', dr: 'امبولانس' },
@@ -9,6 +10,7 @@ export const SERVICE_LABELS = {
   rescue: { en: 'Rescue', ps: 'ژغورنه', dr: 'نجات' },
 };
 
+// Localized display names for provider and account status values.
 export const STATUS_LABELS = {
   pending: { en: 'Pending', ps: 'په تمه', dr: 'در انتظار' },
   approved: { en: 'Approved', ps: 'تایید شوی', dr: 'تأییدشده' },
@@ -17,6 +19,7 @@ export const STATUS_LABELS = {
   suspended: { en: 'Suspended', ps: 'ځنډول شوی', dr: 'معلق' },
 };
 
+// Localized display names for Kandahar district names used in filters and forms.
 export const DISTRICT_LABELS = {
   'Kandahar City': { en: 'Kandahar City', ps: 'کندهار ښار', dr: 'شهر قندهار' },
   Dand: { en: 'Dand', ps: 'ډنډ', dr: 'دند' },
@@ -37,6 +40,7 @@ export const DISTRICT_LABELS = {
   Arghistan: { en: 'Arghistan', ps: 'ارغستان', dr: 'ارغستان' },
 };
 
+// Phrase book with en, ps, and dr tables keyed by UI message ids for the admin panel.
 export const messages = {
   en: {
     pulseEyebrow: 'Bashper Khidmatuna • Emergency grid',

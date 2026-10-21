@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="550" y="32" text-anchor="middle" fill="#ecfdf5" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Database and Entity Relationships</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <text x="550" y="700" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Segoe UI, Arial, sans-serif">Solid arrow = Mongoose ObjectId ref. Dashed arrow = logical relation, not a schema ref.</text>
+<line x1="550" y1="148" x2="220" y2="220" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="148" x2="580" y2="220" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="148" x2="930" y2="220" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="360" y1="265" x2="430" y2="265" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="340.6" y="247" width="118.8" height="16" rx="4" fill="#000000"/>
+       <text x="395" y="259" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">owner (required)</text>
+<line x1="360" y1="250" x2="790" y2="250" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/><rect x="517.2" y="232" width="125.6" height="16" rx="4" fill="#000000"/>
+       <text x="575" y="244" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">caller (optional)</text>
+<line x1="220" y1="310" x2="220" y2="390" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/><rect x="179.2" y="332" width="91.6" height="16" rx="4" fill="#000000"/>
+       <text x="220" y="344" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">email + role</text>
+<line x1="580" y1="310" x2="580" y2="390" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/><rect x="512" y="332" width="146" height="16" rx="4" fill="#000000"/>
+       <text x="580" y="344" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">merged when approved</text>
+<line x1="680" y1="98" x2="930" y2="390" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/>
+<line x1="580" y1="480" x2="580" y2="560" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<g>
+      <ellipse cx="550" cy="72" rx="130" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <rect x="420" y="72" width="260" height="62" fill="#0b3d1c"/>
+      <ellipse cx="550" cy="134" rx="130" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="420" y1="72" x2="420" y2="134" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="680" y1="72" x2="680" y2="134" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="550" y="105" text-anchor="middle" fill="#86efac" font-size="15" font-weight="700" font-family="Segoe UI, Arial, sans-serif">MongoDB</text>
+      
+    </g>
+<g>
+      <rect x="80" y="220" width="280" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="220" y="248" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">users</text>
+<text x="220" y="266" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">User  |  role: beneficiary / provider / admin</text>
+    </g>
+<g>
+      <rect x="430" y="220" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="580" y="248" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">providerprofiles</text>
+<text x="580" y="266" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">ProviderProfile  |  owner + status</text>
+    </g>
+<g>
+      <rect x="790" y="220" width="280" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="930" y="248" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">callevents</text>
+<text x="930" y="266" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">CallEvent  |  caller optional</text>
+    </g>
+<g>
+      <rect x="80" y="390" width="280" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="220" y="418" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">emailotps</text>
+<text x="220" y="436" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">EmailOtp  |  SHA-256 hash, 10 min</text>
+    </g>
+<g>
+      <rect x="430" y="390" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="580" y="418" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">criticalcontacts</text>
+<text x="580" y="436" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">CriticalContact  |  119 / 102</text>
+    </g>
+<g>
+      <rect x="790" y="390" width="280" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="930" y="418" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">policies</text>
+<text x="930" y="436" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Policy  |  CMS document</text>
+    </g>
+<g>
+      <rect x="430" y="560" width="300" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="580" y="588" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">sitecontacts</text>
+<text x="580" y="606" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">SiteContact  |  admin CMS</text>
+    </g>
+</svg>

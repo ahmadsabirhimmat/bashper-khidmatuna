@@ -1,13 +1,19 @@
+// Website Google login (admin / provider). Phone ID-token login does not use this file.
+// Flow: startGoogleLogin → createTicket → Google → callback → completeTicket → site polls getTicket.
+// Tickets live in RAM (Map), not Mongo. Restart the API and in-progress Google login must start again.
+
 const crypto = require('crypto');
 
-const TICKET_TTL_MS = 10 * 60 * 1000;
+const TICKET_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const tickets = new Map();
 
+// Public API origin, e.g. https://bashperkhidmatuna-api.onrender.com (no trailing slash).
 const publicApiUrl = () =>
   String(process.env.PUBLIC_API_URL || process.env.RENDER_EXTERNAL_URL || '')
     .trim()
     .replace(/\/$/, '');
 
+// URL we register in Google Cloud: {API}/api/auth/google/callback. Empty if PUBLIC_API_URL is missing.
 const googleRedirectUri = () => {
   const base = publicApiUrl();
   if (!base) {
@@ -16,6 +22,7 @@ const googleRedirectUri = () => {
   return `${base}/api/auth/google/callback`;
 };
 
+// Drop tickets older than 10 minutes so the Map does not grow forever.
 const pruneTickets = () => {
   const now = Date.now();
   tickets.forEach((ticket, id) => {
@@ -30,10 +37,11 @@ const DEFAULT_WEB_ORIGINS = [
   'http://localhost:4175',
   'http://localhost:5176',
   'http://localhost:4176',
-  'https://bashper-khidmatuna-1.onrender.com',
-  'https://bashper-khidmatuna-provider.onrender.com',
+  'https://bashperkhidmatuna-admin.onrender.com',
+  'https://bashperkhidmatuna-provider.onrender.com',
 ];
 
+// Origins allowed after Google (admin 5175, provider 5176, plus CLIENT_URL). Also aliases localhost ↔ 127.0.0.1.
 const allowedGoogleReturnOrigins = () => {
   const origins = new Set(DEFAULT_WEB_ORIGINS);
   String(process.env.CLIENT_URL || '')
@@ -58,6 +66,7 @@ const allowedGoogleReturnOrigins = () => {
   return origins;
 };
 
+// True only if returnTo is http(s) on an allowed origin — blocks redirecting to evil.com.
 const isAllowedGoogleReturnTo = (value) => {
   try {
     const url = new URL(String(value || '').trim());
@@ -73,6 +82,7 @@ const isAllowedGoogleReturnTo = (value) => {
   }
 };
 
+// Add query params onto a URL (callback uses this for google_ticket + status).
 const appendQuery = (base, params = {}) => {
   const url = new URL(base);
   Object.entries(params).forEach(([key, value]) => {
@@ -83,6 +93,7 @@ const appendQuery = (base, params = {}) => {
   return url.toString();
 };
 
+// POST /google/start: new pending ticket with PKCE verifier, role, and returnTo. Returns the ticket id.
 const createTicket = (codeVerifier, extra = {}) => {
   pruneTickets();
   const id = crypto.randomBytes(24).toString('hex');
@@ -97,11 +108,13 @@ const createTicket = (codeVerifier, extra = {}) => {
   return id;
 };
 
+// Callback + poll: read one ticket, or null if missing/expired.
 const getTicket = (id) => {
   pruneTickets();
   return tickets.get(id) || null;
 };
 
+// After Google succeeds: store JWT/user on the ticket and drop the verifier (it must not leak).
 const completeTicket = (id, result) => {
   const ticket = getTicket(id);
   if (!ticket) {
@@ -115,6 +128,7 @@ const completeTicket = (id, result) => {
   return true;
 };
 
+// Read a finished ticket and delete it so the JWT cannot be polled twice.
 const consumeTicket = (id) => {
   const ticket = getTicket(id);
   if (!ticket) {
@@ -126,12 +140,15 @@ const consumeTicket = (id) => {
   return ticket;
 };
 
+// PKCE: random verifier (kept on the ticket) + SHA-256 challenge (sent to Google).
+// Only we can later exchange Google's `code`, because only we still have the verifier.
 const pkcePair = () => {
   const verifier = crypto.randomBytes(32).toString('base64url');
   const challenge = crypto.createHash('sha256').update(verifier).digest('base64url');
   return { verifier, challenge };
 };
 
+// Tiny HTML Google lands on for a moment, then redirects back to admin/provider.
 const htmlPage = (title, body, { redirectTo } = {}) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -159,7 +176,7 @@ const htmlPage = (title, body, { redirectTo } = {}) => `<!DOCTYPE html>
 </body>
 </html>`;
 
-/** Deep link that returns the in-app browser to Bashper after Google finishes. */
+// Fallback if callback has no web returnTo (in-app browser → Bashper app).
 const APP_GOOGLE_RETURN = 'bashperkhidmatuna://auth/google';
 
 module.exports = {

@@ -1,9 +1,13 @@
+// Call log — NOT the voice call. The phone still opens tel: itself.
+// POST is from the mobile app (JWT optional). GET/DELETE are admin only.
+
 const { validationResult } = require('express-validator');
 const CallEvent = require('../models/CallEvent');
 const { SERVICE_TYPES } = require('../data/serviceTypes');
 
 const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// JSON for the admin Call log page (no extra Mongo fields).
 const toCallResponse = (event) => ({
   id: event._id,
   callerId: event.caller || null,
@@ -21,6 +25,7 @@ const toCallResponse = (event) => ({
   createdAt: event.createdAt,
 });
 
+// POST /api/calls — phone taps Call. optionalAuthenticate may set req.user, or caller is Guest.
 const createCallEvent = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -31,7 +36,7 @@ const createCallEvent = async (req, res) => {
   }
 
   try {
-    const user = req.user;
+    const user = req.user; // missing if guest / expired JWT — still record the tap
     const serviceType = SERVICE_TYPES.includes(req.body.serviceType) ? req.body.serviceType : 'unknown';
     const source = ['directory', 'critical'].includes(req.body.source) ? req.body.source : 'unknown';
 
@@ -57,6 +62,7 @@ const createCallEvent = async (req, res) => {
   }
 };
 
+// GET /api/calls — admin Call log. Newest first. Cap 500 rows (not full pagination).
 const listCallEvents = async (req, res) => {
   try {
     const filters = {};
@@ -89,6 +95,7 @@ const listCallEvents = async (req, res) => {
   }
 };
 
+// DELETE /api/calls — admin clears the whole log. Does not undo any real phone call.
 const deleteAllCallEvents = async (req, res) => {
   try {
     const result = await CallEvent.deleteMany({});

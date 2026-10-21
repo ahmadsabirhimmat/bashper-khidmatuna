@@ -1,7 +1,14 @@
+// Runs at API boot from index.js startServer() — not on Login clicks.
+// Admin cannot use POST /api/auth/register (403), so the first admin is created here from .env:
+// ADMIN_EMAIL, ADMIN_PASSWORD, optional ADMIN_FULL_NAME / ADMIN_PHONE.
+
 const User = require('../models/User');
 
 const logPrefix = '[admin-bootstrap]';
 
+// Make sure Mongo has exactly one usable admin.
+// Cases: skip (missing env) → rename email if .env changed → update profile → or create the first admin.
+// ADMIN_PASSWORD is used only on first create. Later password changes go through forgot-password.
 const ensureAdminUser = async () => {
   const {
     ADMIN_EMAIL,
@@ -10,6 +17,7 @@ const ensureAdminUser = async () => {
     ADMIN_PHONE = 'N/A',
   } = process.env;
 
+  // Without both values we cannot seed a login — do not crash the API.
   if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
     console.warn(`${logPrefix} ADMIN_EMAIL or ADMIN_PASSWORD missing. Skipping admin bootstrap.`);
     return;
@@ -18,8 +26,8 @@ const ensureAdminUser = async () => {
   const normalizedEmail = ADMIN_EMAIL.trim().toLowerCase();
   let adminUser = await User.findOne({ email: normalizedEmail, role: 'admin' });
 
-  // If the configured email is new, migrate an existing admin account instead of creating a duplicate.
-  // Do NOT reset password here — keep the password already stored in MongoDB.
+  // .env email is new, but an admin already exists → move that account to the new email.
+  // Do not create a second admin. Do not reset the Mongo password.
   if (!adminUser) {
     const existingAdmin = await User.findOne({ role: 'admin' }).sort({ createdAt: 1 });
     if (existingAdmin) {
@@ -37,6 +45,7 @@ const ensureAdminUser = async () => {
     }
   }
 
+  // Admin with this email already exists: sync name/phone/status only.
   if (adminUser) {
     let shouldSave = false;
 
@@ -73,7 +82,7 @@ const ensureAdminUser = async () => {
     return;
   }
 
-  // First install only: seed admin from .env
+  // Empty database / first deploy: create the admin. User.js pre-save hashes the password.
   await User.create({
     email: normalizedEmail,
     password: ADMIN_PASSWORD,

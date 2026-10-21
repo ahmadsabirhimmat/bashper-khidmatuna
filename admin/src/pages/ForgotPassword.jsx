@@ -7,20 +7,32 @@ import BenawaLogo from '../components/common/BenawaLogo.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { OTP_FIELD_PROPS, digitsOnlyOtp, useWebOtpAutofill } from '../utils/otp.js';
 
+// Multi-step flow for admins to reset their password via email OTP.
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  // Current wizard step: email entry, OTP verify, or new password.
   const [step, setStep] = useState('email');
+  // Admin email address used for the reset OTP and password update.
   const [email, setEmail] = useState('');
+  // Six-digit OTP code the admin entered or autofilled.
   const [code, setCode] = useState('');
+  // Short-lived token returned after OTP verify, required to set a new password.
   const [resetToken, setResetToken] = useState('');
+  // New password value for the final step.
   const [password, setPassword] = useState('');
+  // Confirmation of the new password to catch typos.
   const [confirmPassword, setConfirmPassword] = useState('');
+  // True while any auth API request in this flow is running.
   const [loading, setLoading] = useState(false);
+  // Error message shown when a step fails.
   const [error, setError] = useState(null);
+  // Informational success/status message for the current step.
   const [info, setInfo] = useState(null);
+  // Remembers the last OTP digits already submitted to avoid duplicate verify calls.
   const lastTried = useRef('');
 
+  // Sends a password-reset OTP to the admin email and advances to the OTP step.
   const handleSendCode = async (event) => {
     event.preventDefault();
     setError(null);
@@ -40,6 +52,7 @@ const ForgotPasswordPage = () => {
     }
   };
 
+  // Verifies the six-digit reset OTP and stores the reset token for the password step.
   const handleVerifyCode = async (event, nextCode = code) => {
     event?.preventDefault?.();
     const digits = digitsOnlyOtp(nextCode);
@@ -78,6 +91,7 @@ const ForgotPasswordPage = () => {
     }
   };
 
+  // Keeps only digits in the OTP field and auto-verifies once six digits are entered.
   const applyCode = (value) => {
     const digits = digitsOnlyOtp(value);
     setCode(digits);
@@ -87,6 +101,7 @@ const ForgotPasswordPage = () => {
   };
   useWebOtpAutofill(applyCode, step === 'otp');
 
+  // Requests another reset OTP for the same admin email.
   const handleResend = async () => {
     setError(null);
     setInfo(null);
@@ -103,6 +118,7 @@ const ForgotPasswordPage = () => {
     }
   };
 
+  // Validates and saves the new password, then redirects to login.
   const handleResetPassword = async (event) => {
     event.preventDefault();
     setError(null);

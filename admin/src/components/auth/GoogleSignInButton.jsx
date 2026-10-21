@@ -1,3 +1,4 @@
+// Small Google "G" mark used inside the sign-in button while idle.
 const GoogleMark = () => (
   <svg className="google-signin__icon" viewBox="0 0 18 18" aria-hidden="true">
     <path
@@ -19,6 +20,7 @@ const GoogleMark = () => (
   </svg>
 );
 
+// Google OAuth trigger for admin login; shows a waiting label when busy and disables while busy or disabled.
 const GoogleSignInButton = ({ busy, disabled, label, waitingLabel, onClick }) => (
   <button type="button" className="google-signin" disabled={disabled || busy} onClick={onClick}>
     {busy ? (

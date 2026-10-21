@@ -6,9 +6,12 @@ import { deleteProviderProfile, fetchProviders, reviewProviderStatus } from '../
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useDesktopTable } from '../hooks/useDesktopTable.js';
 
+// Service-type values used in the provider roster filter dropdown.
 const serviceTypes = ['police', 'ambulance', 'firefighters', 'hospital', 'pharmacy', 'clinic', 'ngo', 'rescue'];
+// Approval-status values used in the provider roster filter dropdown.
 const statusOptions = ['pending', 'approved', 'rejected'];
 
+// Approve / reject / delete button group for one provider row or card.
 const ReviewActions = ({ disabled, onApprove, onReject, onDelete, t }) => (
   <div className="table-actions__group">
     <button type="button" className="ghost" disabled={disabled} onClick={onApprove}>
@@ -23,6 +26,7 @@ const ReviewActions = ({ disabled, onApprove, onReject, onDelete, t }) => (
   </div>
 );
 
+// Compact stack of phone, email, availability, and service notes for a provider.
 const ContactLines = ({ phone, altPhone, email, availability, description, t }) => (
   <div className="contact-stack">
     <a className="contact-stack__phone" href={`tel:${phone}`} dir="ltr">
@@ -47,13 +51,20 @@ const ContactLines = ({ phone, altPhone, email, availability, description, t }) 
   </div>
 );
 
+// Admin roster where staff filter, approve, reject, or delete emergency provider contacts.
 const ProvidersPage = () => {
   const { t, tService, tStatus, tDistrict } = useLanguage();
+  // True when the viewport is wide enough for the desktop table layout.
   const isDesktop = useDesktopTable();
+  // Search, status, and service-type filters sent to the providers API.
   const [filters, setFilters] = useState({ search: '', status: '', serviceType: '' });
+  // Provider profiles currently shown in the roster.
   const [providers, setProviders] = useState([]);
+  // True while the provider list is loading.
   const [isLoading, setIsLoading] = useState(true);
+  // Error message when fetching providers fails.
   const [error, setError] = useState(null);
+  // Id of the provider currently being approved, rejected, or deleted.
   const [actionId, setActionId] = useState(null);
 
   useEffect(() => {
@@ -76,18 +87,22 @@ const ProvidersPage = () => {
     return () => controller.abort();
   }, [filters, t]);
 
+  // How many loaded providers are still waiting for approval.
   const pendingCount = useMemo(
     () => providers.filter((provider) => provider.status === 'pending').length,
     [providers]
   );
 
+  // Updates one filter field when search or select controls change.
   const handleFilterChange = (event) => {
     const { name, value } = event.target;
     setFilters((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Clears search, status, and service-type filters.
   const resetFilters = () => setFilters({ search: '', status: '', serviceType: '' });
 
+  // Approves or rejects a provider and updates the local roster row.
   const handleStatusChange = async (id, status) => {
     setActionId(id);
     try {
@@ -100,6 +115,7 @@ const ProvidersPage = () => {
     }
   };
 
+  // Confirms and permanently deletes a provider profile from the roster.
   const handleDelete = async (id) => {
     const confirmed = window.confirm(t('deleteProviderConfirm'));
     if (!confirmed) return;

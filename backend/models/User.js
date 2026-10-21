@@ -69,3 +69,26 @@ const User = mongoose.model('User', userSchema);
 User.ROLES = ROLES;
 
 module.exports = User;
+
+// They are not doing the same job. One declares the rule you want. The other cleans an old rule that would still block you.
+
+// Lines 28–29 — the current unique indexes
+
+// User.js
+// Ln 28–29
+// userSchema.index({ email: 1, role: 1 }, { unique: true });
+// userSchema.index({ googleId: 1, role: 1 }, { unique: true, sparse: true });
+// This tells Mongo: uniqueness is email + role, and Google id + role.
+
+// So this is allowed:
+
+// email	role
+// ali@gmail.com
+// beneficiary (phone app)
+// ali@gmail.com
+// provider (provider website)
+// This is not allowed: two beneficiary accounts with the same email.
+
+// 1 means “index this field ascending.” sparse: true on Google means: users without a googleId (password-only accounts) are not forced to be unique on that field. Many users can have empty googleId.
+
+// Mongo’s name for that compound index is typically email_1_role_1, not email_1.

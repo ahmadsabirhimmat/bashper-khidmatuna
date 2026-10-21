@@ -1,3 +1,6 @@
+// Admin-only: list/delete phone app users (role beneficiary).
+// Does not list provider or admin accounts. Does not delete CallEvent rows.
+
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const EmailOtp = require('../models/EmailOtp');
@@ -9,6 +12,7 @@ const USER_STATUSES = ['pending', 'active', 'suspended'];
 
 const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// Admin Users table — never send the password hash.
 const toAdminUserResponse = (user) => ({
   id: user._id,
   fullName: user.fullName,
@@ -23,6 +27,7 @@ const toAdminUserResponse = (user) => ({
   updatedAt: user.updatedAt,
 });
 
+// Always role=beneficiary so this screen cannot wipe provider/admin users.
 const buildFilters = (query = {}) => {
   const filters = { role: MOBILE_ROLE };
   if (USER_STATUSES.includes(query.status)) {
@@ -41,6 +46,7 @@ const buildFilters = (query = {}) => {
   return filters;
 };
 
+// Delete listings + OTP rows for this user. Call log is left in Mongo on purpose.
 const purgeUserRecords = async (user) => {
   const ownedContacts = await ProviderProfile.find({ owner: user._id });
   ownedContacts.forEach((contact) => {
@@ -53,6 +59,7 @@ const purgeUserRecords = async (user) => {
   await user.deleteOne();
 };
 
+// GET /api/users — admin Users page.
 const listMobileUsers = async (req, res) => {
   try {
     const users = await User.find(buildFilters(req.query))
@@ -65,6 +72,7 @@ const listMobileUsers = async (req, res) => {
   }
 };
 
+// DELETE /api/users/:id — admin removes a phone user. Cannot delete yourself here.
 const deleteMobileUser = async (req, res) => {
   try {
     const { id } = req.params;

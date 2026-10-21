@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bashper-khidmatuna-api
+    name: bashperkhidmatuna-api
     runtime: node
     plan: free
     region: singapore
@@ -21,7 +21,7 @@ services:
       - key: JWT_SECRET
         sync: false
       - key: CLIENT_URL
-        value: https://bashper-khidmatuna-1.onrender.com,https://bashper-khidmatuna-provider.onrender.com
+        value: https://bashperkhidmatuna-admin.onrender.com,https://bashperkhidmatuna-provider.onrender.com
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
@@ -47,10 +47,10 @@ services:
       - key: GOOGLE_CLIENT_SECRET
         sync: false
       - key: PUBLIC_API_URL
-        value: https://bashper-khidmatuna.onrender.com
+        value: https://bashperkhidmatuna-api.onrender.com
 
   - type: web
-    name: bashper-khidmatuna-admin
+    name: bashperkhidmatuna-admin
     runtime: static
     plan: free
     region: singapore
@@ -62,14 +62,14 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: VITE_API_URL
-        value: https://bashper-khidmatuna.onrender.com
+        value: https://bashperkhidmatuna-api.onrender.com
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
 
   - type: web
-    name: bashper-khidmatuna-provider
+    name: bashperkhidmatuna-provider
     runtime: static
     plan: free
     region: singapore
@@ -81,7 +81,7 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: VITE_API_URL
-        value: https://bashper-khidmatuna.onrender.com
+        value: https://bashperkhidmatuna-api.onrender.com
     routes:
       - type: rewrite
         source: /privacy

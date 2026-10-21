@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1180" viewBox="0 0 1000 1180">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="500" y="32" text-anchor="middle" fill="#ecfdf5" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">High-Level Architecture — Bashper Khidmatuna</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <line x1="180" y1="148" x2="380" y2="200" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="148" x2="500" y2="200" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="820" y1="148" x2="620" y2="200" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="272" x2="500" y2="320" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="392" x2="500" y2="440" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="518" x2="500" y2="570" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="642" x2="500" y2="690" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="768" x2="500" y2="820" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="892" x2="500" y2="940" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="500" y1="1012" x2="500" y2="1060" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<g>
+      <rect x="40" y="70" width="280" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="180" y="98" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Mobile App</text>
+<text x="180" y="116" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">React Native + Expo</text>
+    </g>
+<g>
+      <rect x="360" y="70" width="280" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="98" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Admin Website</text>
+<text x="500" y="116" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">React + Vite</text>
+    </g>
+<g>
+      <rect x="680" y="70" width="280" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="820" y="98" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Provider Website</text>
+<text x="820" y="116" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">React + Vite</text>
+    </g>
+<g>
+      <rect x="250" y="200" width="500" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="228" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">REST API</text>
+<text x="500" y="246" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">HTTPS + JSON</text>
+    </g>
+<g>
+      <rect x="250" y="320" width="500" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="348" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Backend</text>
+<text x="500" y="366" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Node.js + Express</text>
+    </g>
+<g>
+      <rect x="250" y="440" width="500" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="468" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Middleware</text>
+<text x="500" y="486" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Helmet / CORS / CSRF / Rate Limit</text>
+    </g>
+<g>
+      <rect x="250" y="570" width="500" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="611" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Routes</text>
+    </g>
+<g>
+      <rect x="250" y="690" width="500" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="718" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Authentication / Authorization</text>
+<text x="500" y="736" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">JWT + Roles</text>
+    </g>
+<g>
+      <rect x="250" y="820" width="500" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="861" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Controllers</text>
+    </g>
+<g>
+      <rect x="250" y="940" width="500" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="500" y="981" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Mongoose</text>
+    </g>
+<g>
+      <ellipse cx="500" cy="1074" rx="150" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <rect x="350" y="1074" width="300" height="68" fill="#0b3d1c"/>
+      <ellipse cx="500" cy="1142" rx="150" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="350" y1="1074" x2="350" y2="1142" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="650" y1="1074" x2="650" y2="1142" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="500" y="1110" text-anchor="middle" fill="#86efac" font-size="15" font-weight="700" font-family="Segoe UI, Arial, sans-serif">MongoDB</text>
+      
+    </g>
+</svg>

@@ -10,15 +10,20 @@ import { DEVELOPER_CONTACT } from '../data/developer.js';
 import { getGoogleTicket, startGoogleLogin } from '../api/auth';
 import { googleReturnUrl, readGoogleTicketId, waitForGoogleTicket } from '../utils/googleAuth';
 
+// Admin sign-in screen supporting email/password OTP flow and Google OAuth.
 const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { login, completeGoogleLogin, authError, isAuthenticating } = useAuth();
   const { t } = useLanguage();
+  // Email and password fields for the credential login form.
   const [form, setForm] = useState({ email: '', password: '' });
+  // Page-local error (form or Google failures) separate from AuthContext errors.
   const [localError, setLocalError] = useState(null);
+  // True while Google OAuth start or ticket completion is in progress.
   const [googleBusy, setGoogleBusy] = useState(false);
 
+  // Path to send the admin to after a successful login (deep-link or dashboard).
   const redirectTo = location.state?.from?.pathname || '/';
 
   useEffect(() => {
@@ -28,6 +33,7 @@ const LoginPage = () => {
     }
 
     let cancelled = false;
+    // Finishes Google login when the OAuth redirect returns with a ticket id.
     const finishGoogle = async () => {
       setLocalError(null);
       setGoogleBusy(true);
@@ -59,11 +65,13 @@ const LoginPage = () => {
     };
   }, [completeGoogleLogin, location.search, location.state, navigate, redirectTo, t]);
 
+  // Syncs email/password input changes into the login form state.
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Submits credentials; may redirect to OTP or the dashboard for admin users.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLocalError(null);
@@ -86,6 +94,7 @@ const LoginPage = () => {
     }
   };
 
+  // Starts the Google OAuth redirect for an admin role login.
   const handleGoogle = async () => {
     setLocalError(null);
     setGoogleBusy(true);
@@ -101,6 +110,7 @@ const LoginPage = () => {
     }
   };
 
+  // Combined busy flag that disables submit and Google while either path is running.
   const busy = isAuthenticating || googleBusy;
 
   return (

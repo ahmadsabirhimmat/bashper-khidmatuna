@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Bashper Khidmatuna — Architecture Diagrams</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #000; color: #ecfdf5; font-family: Segoe UI, Arial, sans-serif; }
+    nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+          padding: 12px; background: #022c22; border-bottom: 1px solid #34d399; }
+    nav a { color: #6ee7b7; text-decoration: none; font-size: 14px; padding: 6px 10px; border: 1px solid #065f46; border-radius: 8px; }
+    nav a:hover { background: #064e3b; }
+    header { text-align: center; padding: 28px 16px 8px; }
+    header p { color: #94a3b8; max-width: 720px; margin: 8px auto 0; }
+    section { max-width: 1120px; margin: 0 auto 48px; padding: 0 16px; }
+    section h2 { color: #6ee7b7; border-bottom: 1px solid #064e3b; padding-bottom: 8px; }
+    img { width: 100%; background: #000; border: 1px solid #064e3b; border-radius: 12px; }
+    .note { color: #cbd5e1; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#d1">1 High-level</a>
+    <a href="#d2">2 Overall system</a>
+    <a href="#d3">3 Backend</a>
+    <a href="#d4">4 Database</a>
+    <a href="#d5">5 Authentication</a>
+    <a href="#d6">6 API flow</a>
+    <a href="#d7">7 Feature flow</a>
+    <a href="#d8">8 Data architecture</a>
+    <a href="#d9">9 Relationship tree</a>
+    <a href="flows.html">12 Data flows</a>
+  </nav>
+  <header>
+    <h1>Bashper Khidmatuna — Architecture Diagrams</h1>
+    <p>These are pictures of the real project. Open this file in Chrome if Cursor Preview does not show the boxes.</p>
+  </header>
+  <section id="d1">
+    <h2>Diagram 1 — High-Level Architecture</h2>
+    <img src="01-high-level.svg" alt="High-level architecture"/>
+    <p class="note">Three frontends share one REST API. Express runs middleware, routes, auth, controllers, then Mongoose talks to MongoDB.</p>
+  </section>
+  <section id="d2">
+    <h2>Diagram 2 — Overall System Architecture</h2>
+    <img src="02-overall-system.svg" alt="Overall system architecture"/>
+    <p class="note">Users, apps, Render API, MongoDB, Google Identity, OTP email, phone dialer, and Play distribution.</p>
+  </section>
+  <section id="d3">
+    <h2>Diagram 3 — Backend Architecture</h2>
+    <img src="03-backend.svg" alt="Backend architecture"/>
+    <p class="note">Request order matches backend/index.js, then route matching, JWT/roles, controller, Mongoose, JSON.</p>
+  </section>
+  <section id="d4">
+    <h2>Diagram 4 — Database and Entity Relationships</h2>
+    <img src="04-database.svg" alt="Database entity relationships"/>
+    <p class="note">Seven Mongoose models. Only User→ProviderProfile.owner and User→CallEvent.caller are ObjectId refs.</p>
+  </section>
+  <section id="d5">
+    <h2>Diagram 5 — Authentication Flow</h2>
+    <img src="05-authentication.svg" alt="Authentication flow"/>
+    <p class="note">Email+OTP, Android Google ID token, and web Google PKCE all end in a JWT stored on the client.</p>
+  </section>
+  <section id="d6">
+    <h2>Diagram 6 — Typical API Request and Response</h2>
+    <img src="06-api-flow.svg" alt="API request response flow"/>
+    <p class="note">Writes fetch CSRF first. Then middleware, route, optional auth, controller, MongoDB, JSON, UI update.</p>
+  </section>
+  <section id="d7">
+    <h2>Diagram 7 — Complete Feature Flow</h2>
+    <img src="07-feature-flow.svg" alt="Complete feature flow"/>
+    <p class="note">Provider submits pending listing → admin approves → citizen directory shows it → call opens the phone dialer.</p>
+  </section>
+  <section id="d8">
+    <h2>Diagram 8 — Apps, API, and MongoDB collections</h2>
+    <img src="08-data-architecture.svg" alt="Part 5 data architecture"/>
+    <p class="note">Three frontends share one REST API. Express middleware, routes, JWT/roles, and controllers reach MongoDB only through Mongoose. Seven collections. Two ObjectId refs: listing owner and optional call caller.</p>
+  </section>
+  <section id="d9">
+    <h2>Diagram 9 — Actual database relationships</h2>
+    <img src="09-relationship-tree.svg" alt="Mongoose relationship tree"/>
+    <p class="note">User owns ProviderProfile (required owner). User may appear on CallEvent (optional caller). EmailOtp matches by email and role. CriticalContact, Policy, and SiteContact have no user foreign key.</p>
+  </section>
+</body>
+</html>

@@ -1,10 +1,13 @@
+// Citizen phone book. Always status=approved. 119/102 come from CriticalContact.
+// JWT is required on contacts/categories; /critical and /about are public.
+
 const ProviderProfile = require('../models/ProviderProfile');
 const { CATEGORY_DEFINITIONS } = require('../data/categories');
 const { KANDAHAR_DISTRICTS, SERVICE_TYPES } = require('../data/serviceTypes');
 const { absoluteImageUrl } = require('../middleware/uploadMiddleware');
 const { listCriticalContactsFromDb } = require('../utils/criticalContactsStore');
 
-const MAX_LIMIT = 200;
+const MAX_LIMIT = 200; // hard cap — there is no skip/page pagination in the UI
 
 const normalizeCategoryParam = (value) =>
   typeof value === 'string' ? value.trim().toLowerCase() : undefined;
@@ -19,6 +22,7 @@ const normalizeSearchParam = (query) => {
   return undefined;
 };
 
+// Always add status: 'approved' so pending clinics never reach the citizen.
 const buildDirectoryFilters = (query) => {
   const filters = { status: 'approved' };
   const category =
@@ -57,6 +61,7 @@ const buildDirectoryFilters = (query) => {
   return filters;
 };
 
+// In-memory search on the merged list (approved + critical), after Mongo query.
 const contactMatchesSearch = (item, search) => {
   if (!search) {
     return true;
@@ -78,6 +83,7 @@ const contactMatchesSearch = (item, search) => {
   return haystack.includes(needle);
 };
 
+// Shape a ProviderProfile into the phone card (Call button uses phoneNumber).
 const toEmergencyContact = (providerDoc, req) => ({
   id: providerDoc._id.toString(),
   name: providerDoc.organizationName,
@@ -95,6 +101,7 @@ const toEmergencyContact = (providerDoc, req) => ({
   isCritical: false,
 });
 
+// Put 119/102 at the top of the list. GPS sort is NOT here — the phone sorts after fetch.
 const mergeCriticalContacts = (contacts, criticalList, category, district) => {
   const critical = criticalList.filter((item) => {
     if (category && item.category !== category) {
@@ -118,14 +125,17 @@ const mergeCriticalContacts = (contacts, criticalList, category, district) => {
   return merged;
 };
 
+// GET /api/directory/categories — police, ambulance, … (static CATEGORY_DEFINITIONS).
 const listDirectoryCategories = async (req, res) => {
   res.json(CATEGORY_DEFINITIONS);
 };
 
+// GET /api/directory/districts — Kandahar district names (static list, not GPS).
 const listDistricts = async (req, res) => {
   res.json(KANDAHAR_DISTRICTS);
 };
 
+// GET /api/directory/critical — 119/102. Public (no JWT) so offline cache can still refresh.
 const listCriticalContacts = async (req, res) => {
   try {
     const contacts = await listCriticalContactsFromDb();
@@ -136,6 +146,7 @@ const listCriticalContacts = async (req, res) => {
   }
 };
 
+// GET /api/directory/contacts — main phone list. JWT required. Approved + critical, sort updatedAt.
 const listDirectoryContacts = async (req, res) => {
   try {
     const filters = buildDirectoryFilters(req.query);
@@ -160,6 +171,7 @@ const listDirectoryContacts = async (req, res) => {
   }
 };
 
+// GET /api/directory/contacts/:id — one card. Critical id first, else approved ProviderProfile only.
 const getDirectoryContact = async (req, res) => {
   try {
     const criticalList = await listCriticalContactsFromDb();
@@ -176,7 +188,7 @@ const getDirectoryContact = async (req, res) => {
 
     const provider = await ProviderProfile.findOne({
       _id: req.params.id,
-      status: 'approved',
+      status: 'approved', // pending never returned even if someone guesses the id
     }).lean();
     if (!provider) {
       return res.status(404).json({ message: 'Contact not found' });
@@ -188,6 +200,7 @@ const getDirectoryContact = async (req, res) => {
   }
 };
 
+// GET /api/directory/about — counts for About (not Benawa CMS text).
 const getAboutOverview = async (req, res) => {
   try {
     const [statusCounts, serviceCounts, districtRows, recentApproved, criticalList] = await Promise.all([

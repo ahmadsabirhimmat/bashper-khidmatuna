@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
+// ESLint flat config for the admin Vite React app (browser globals and React Hooks rules).
 export default defineConfig([
   globalIgnores(['dist']),
   {

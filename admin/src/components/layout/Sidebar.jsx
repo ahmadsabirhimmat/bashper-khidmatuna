@@ -6,6 +6,7 @@ import ThemeToggle from '../common/ThemeToggle.jsx';
 import BenawaLogo from '../common/BenawaLogo.jsx';
 import { DEVELOPER_CONTACT, PROVIDER_APP_URL } from '../../data/developer.js';
 
+// Primary admin nav: overview, providers, users, calls, critical contacts, site contact, policy, terms, Benawa.
 const NAV_ITEMS = [
   {
     path: '/',
@@ -63,16 +64,19 @@ const NAV_ITEMS = [
   },
 ];
 
+// Language chips for switching the admin UI among English, Dari, and Pashto.
 const LANGUAGES = [
   { code: 'en', label: 'English' },
   { code: 'dr', label: 'دری' },
   { code: 'ps', label: 'پښتو' },
 ];
 
+// Builds a short relative-time string for the last successful or failed API health check.
 const formatCheckedAgo = (checkedAt, translate) => {
   if (!checkedAt) {
     return translate('Checking API…', 'API چک کېږي…', 'در حال بررسی API…');
   }
+  // Elapsed whole seconds since the last health check timestamp.
   const seconds = Math.max(0, Math.round((Date.now() - checkedAt) / 1000));
   if (seconds < 10) {
     return translate('checked just now', 'همدا اوس چک شو', 'همین الان بررسی شد');
@@ -80,18 +84,26 @@ const formatCheckedAgo = (checkedAt, translate) => {
   if (seconds < 60) {
     return translate(`${seconds}s ago`, `${seconds} ثانیې وړاندې`, `${seconds} ثانیه پیش`);
   }
+  // Elapsed whole minutes when the last check was a minute or more ago.
   const minutes = Math.round(seconds / 60);
   return translate(`${minutes} min ago`, `${minutes} دقیقې وړاندې`, `${minutes} دقیقه پیش`);
 };
 
+// Left navigation for the Bashper Khidmatuna admin dashboard: brand, routes, theme, language, and API status.
 const Sidebar = ({ onNavigate }) => {
+  // Active language, setter, and triple-string translator for EN/PS/DR labels.
   const { language, setLanguage, translate } = useLanguage();
+  // Backend health: null while connecting, true online, false unreachable.
   const [apiOnline, setApiOnline] = useState(null);
+  // Timestamp of the last health ping used for the "checked ago" footer text.
   const [checkedAt, setCheckedAt] = useState(null);
+  // Tick counter that re-renders so the relative "checked ago" label stays fresh.
   const [, setTick] = useState(0);
 
   useEffect(() => {
+    // Aborts in-flight health requests when the sidebar unmounts.
     const controller = new AbortController();
+    // Pings the API health endpoint and updates online/offline footer state.
     const ping = () => {
       pingHealth({ signal: controller.signal })
         .then((data) => {
@@ -106,7 +118,9 @@ const Sidebar = ({ onNavigate }) => {
     };
 
     ping();
+    // Periodic health checks every 45 seconds.
     const pingTimer = setInterval(ping, 45000);
+    // Refreshes the relative-time label every 15 seconds without a new ping.
     const labelTimer = setInterval(() => setTick((value) => value + 1), 15000);
     return () => {
       controller.abort();
@@ -115,6 +129,7 @@ const Sidebar = ({ onNavigate }) => {
     };
   }, []);
 
+  // Footer status line: connecting, online with last-check age, or unreachable with last-check age.
   const statusLabel =
     apiOnline === null
       ? translate('Connecting to API…', 'له API سره نښلول…', 'در حال اتصال به API…')

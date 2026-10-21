@@ -6,6 +6,7 @@ import AuthLanguageBar from '../components/auth/AuthLanguageBar.jsx';
 import BenawaLogo from '../components/common/BenawaLogo.jsx';
 import { OTP_FIELD_PROPS, digitsOnlyOtp, useWebOtpAutofill } from '../utils/otp.js';
 
+// Second factor screen where admins enter the login OTP emailed after credentials.
 const OtpPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -18,10 +19,15 @@ const OtpPage = () => {
     isAuthenticated,
     authError,
   } = useAuth();
+  // Six-digit OTP the admin typed or received via WebOTP autofill.
   const [code, setCode] = useState('');
+  // Local verification error shown above the form.
   const [localError, setLocalError] = useState(null);
+  // Informational status such as "code sent" or "code resent".
   const [info, setInfo] = useState('');
+  // True while a resend-OTP request is in flight.
   const [resending, setResending] = useState(false);
+  // Tracks the last OTP already submitted so the same code is not verified twice.
   const lastTried = useRef('');
 
   useEffect(() => {
@@ -41,6 +47,7 @@ const OtpPage = () => {
     }
   }, [isAuthenticated, location.state?.from?.pathname, navigate]);
 
+  // Verifies the six-digit login OTP and completes the admin session.
   const handleSubmit = async (event, nextCode = code) => {
     event?.preventDefault?.();
     const digits = digitsOnlyOtp(nextCode);
@@ -72,6 +79,7 @@ const OtpPage = () => {
     }
   };
 
+  // Stores digit-only OTP input and auto-submits when six digits are ready.
   const applyCode = (value) => {
     const digits = digitsOnlyOtp(value);
     setCode(digits);
@@ -81,6 +89,7 @@ const OtpPage = () => {
   };
   useWebOtpAutofill(applyCode);
 
+  // Asks the backend to email another login OTP for the pending session.
   const handleResend = async () => {
     setLocalError(null);
     setResending(true);

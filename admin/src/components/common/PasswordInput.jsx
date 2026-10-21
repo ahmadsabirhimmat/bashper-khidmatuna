@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+// Eye / eye-off SVG that reflects whether the password field text is currently visible.
 const EyeIcon = ({ open }) =>
   open ? (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -23,6 +24,7 @@ const EyeIcon = ({ open }) =>
     </svg>
   );
 
+// Controlled password field with a show/hide toggle for admin login and credential forms.
 const PasswordInput = ({
   value,
   onChange,
@@ -35,6 +37,7 @@ const PasswordInput = ({
   showLabel = 'Show password',
   hideLabel = 'Hide password',
 }) => {
+  // Whether the password characters are shown as plain text.
   const [visible, setVisible] = useState(false);
 
   return (

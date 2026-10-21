@@ -1,3 +1,7 @@
+// This page is the form a signed-in provider uses to add one emergency contact.
+// It checks the optional photo, sends the fields to the API, and the new contact stays pending
+// until an admin approves it. A visitor who is not signed in only sees links to register or log in.
+
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
@@ -7,36 +11,55 @@ import { KANDAHAR_DISTRICTS, SERVICE_TYPES, districtLabel } from "../data/servic
 import { buildProviderFormData } from "../utils/providerForm";
 import { ALLOWED_IMAGE_ACCEPT, validateProviderImage } from "../utils/imageValidation";
 
+// initialFormData is the empty form. Saving or resetting puts every field back to these blanks.
 const initialFormData = {
+    // organizationName is the English service name. organizationNameLocal is the optional Pashto or Dari name.
     organizationName: "",
     organizationNameLocal: "",
+    // serviceType is one of the eight services, such as hospital. It starts unselected.
     serviceType: "",
     phoneNumber: "",
     altPhoneNumber: "",
     email: "",
+    // location is the address. district is one Kandahar district name.
     location: "",
     district: "",
+    // availability is free text such as 24/7. description is the notes box.
     availability: "",
     description: "",
 };
 
+// AddContact is the page component for the /addcontact route.
 export const AddContact = () => {
+    // formData holds the current text in every field. setFormData updates one field at a time.
     const [formData, setFormData] = useState(initialFormData);
+    // imageFile is the chosen photo, or null when the provider skips it.
     const [imageFile, setImageFile] = useState(null);
+    // imagePreview is a temporary local address used only to show the photo before upload.
     const [imagePreview, setImagePreview] = useState("");
+    // submitting disables the save button while the request is in flight.
     const [submitting, setSubmitting] = useState(false);
+    // feedback is the success or error sentence. feedbackError picks red text instead of green.
     const [feedback, setFeedback] = useState("");
     const [feedbackError, setFeedbackError] = useState(false);
+    // translate picks English, Pashto, or Dari. language is the active code, used for option labels.
     const { translate, language } = useLanguage();
+    // navigate sends the provider to the new contact page after a successful save.
     const navigate = useNavigate();
+    // isAuthenticated is false when nobody is logged in, and the form is not shown.
     const { isAuthenticated } = useAuth();
 
+    // handleChange writes the typed value into the matching form field.
     const handleChange = (event) => {
+        // name is the input's name, such as phoneNumber. value is what the provider typed.
         const { name, value } = event.target;
+        // prev is the form before this keystroke. Only the changed field is replaced.
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
+    // handleImageChange checks the chosen photo and stores it only when the type and size are allowed.
     const handleImageChange = (event) => {
+        // file is the first selected file, or undefined if the provider cancelled the picker.
         const file = event.target.files?.[0];
         if (!file) {
             setImageFile(null);
@@ -44,6 +67,7 @@ export const AddContact = () => {
             return;
         }
 
+        // result is { ok: true } or { ok: false, message } from the image rules.
         const result = validateProviderImage(file, translate);
         if (!result.ok) {
             setFeedbackError(true);
@@ -60,17 +84,20 @@ export const AddContact = () => {
         setImagePreview(URL.createObjectURL(file));
     };
 
+    // clearImage drops the chosen photo and its preview. The text fields stay as they are.
     const clearImage = () => {
         setImageFile(null);
         setImagePreview("");
     };
 
+    // handleSubmit sends the form. event is the browser submit event.
     const handleSubmit = async (event) => {
         event.preventDefault();
         setSubmitting(true);
         setFeedback("");
         setFeedbackError(false);
         try {
+            // payload is the multipart body: text fields plus the photo, if one was chosen.
             const payload = buildProviderFormData({
                 fields: {
                     organizationName: formData.organizationName,
@@ -87,6 +114,7 @@ export const AddContact = () => {
                 imageFile,
             });
 
+            // provider is the saved contact returned by the API, including its new id.
             const provider = await createProviderProfile(payload);
             setFeedbackError(false);
             setFeedback(
@@ -102,6 +130,7 @@ export const AddContact = () => {
                 navigate(`/viewcontact/${provider._id}`);
             }, 600);
         } catch (error) {
+            // message prefers the server's error text. A useless object string is replaced with a translated fallback.
             const message =
                 typeof error?.message === "string" && error.message !== "[object Object]"
                     ? error.message
@@ -113,11 +142,13 @@ export const AddContact = () => {
         }
     };
 
+    // handleReset empties every field and removes the photo without calling the API.
     const handleReset = () => {
         setFormData(initialFormData);
         clearImage();
     };
 
+    // serviceLabel returns the service name in the active language. item is one entry from SERVICE_TYPES.
     const serviceLabel = (item) => {
         if (language === "ps") return item.ps;
         if (language === "dr") return item.dr;

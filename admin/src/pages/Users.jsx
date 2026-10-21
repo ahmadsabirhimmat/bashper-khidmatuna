@@ -5,10 +5,13 @@ import { deleteAppUser, fetchAppUsers } from '../api/users.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useDesktopTable } from '../hooks/useDesktopTable.js';
 
+// Account-status values used in the mobile users filter dropdown.
 const statusOptions = ['pending', 'active', 'suspended'];
 
+// Normalizes the users API payload into a plain array.
 const asList = (payload) => (Array.isArray(payload) ? payload : []);
 
+// Formats a user timestamp (last login, created, updated) for the admin table.
 const formatStamp = (value, dateLocale) => {
   if (!value) {
     return '—';
@@ -24,6 +27,7 @@ const formatStamp = (value, dateLocale) => {
   }).format(date);
 };
 
+// Definition-list of beneficiary user details used on mobile card layout.
 const UserFields = ({ user, t, dateLocale }) => (
   <dl className="user-fields">
     <div>
@@ -77,13 +81,20 @@ const UserFields = ({ user, t, dateLocale }) => (
   </dl>
 );
 
+// Admin list of mobile (beneficiary) app users with search, status filter, and delete.
 const UsersPage = () => {
   const { t, tStatus, dateLocale } = useLanguage();
+  // True when the viewport is wide enough for the desktop table layout.
   const isDesktop = useDesktopTable();
+  // Search text and status filter applied when fetching app users.
   const [filters, setFilters] = useState({ search: '', status: '' });
+  // Beneficiary users currently shown in the table or cards.
   const [users, setUsers] = useState([]);
+  // True while the users list is loading.
   const [isLoading, setIsLoading] = useState(true);
+  // Error message when fetching users fails.
   const [error, setError] = useState(null);
+  // Id of the user currently being deleted (disables that row's button).
   const [actionId, setActionId] = useState(null);
 
   useEffect(() => {
@@ -106,15 +117,19 @@ const UsersPage = () => {
     return () => controller.abort();
   }, [filters, t]);
 
+  // Total number of users currently loaded for the header count.
   const registeredCount = useMemo(() => users.length, [users]);
 
+  // Updates one filter field when search or status controls change.
   const handleFilterChange = (event) => {
     const { name, value } = event.target;
     setFilters((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Clears search and status filters back to empty defaults.
   const resetFilters = () => setFilters({ search: '', status: '' });
 
+  // Confirms and deletes a mobile app user from the directory.
   const handleDelete = async (id) => {
     const confirmed = window.confirm(t('deleteUserConfirm'));
     if (!confirmed) return;

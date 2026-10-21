@@ -1,13 +1,16 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import ThemeToggle from '../common/ThemeToggle.jsx';
 
+// Supported UI languages shown as chips on the login screen (English, Dari, Pashto).
 const LANGUAGES = [
   { code: 'en', label: 'English' },
   { code: 'dr', label: 'دری' },
   { code: 'ps', label: 'پښتو' },
 ];
 
+// Language and theme controls for the admin auth pages so admins can switch locale and appearance before signing in.
 const AuthLanguageBar = () => {
+  // Current locale and setter from the shared language context.
   const { language, setLanguage } = useLanguage();
 
   return (

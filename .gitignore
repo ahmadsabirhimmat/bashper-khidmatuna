@@ -43,6 +43,4 @@ __pycache__/
 .netlify/
 .cursor/
 
-# Mobile app is kept locally and is not published on GitHub
-mobileProject/
 

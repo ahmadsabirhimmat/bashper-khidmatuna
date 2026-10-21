@@ -1,3 +1,7 @@
+// CMS pages in one Policy collection, three keys:
+//   privacy-policy | terms-of-use | benawa-university
+// GET is public. PUT is admin. Benawa about text is HERE, not in SiteContact.
+
 const Policy = require('../models/Policy');
 
 const POLICY_KEY = 'privacy-policy';
@@ -9,6 +13,7 @@ const MAX_TEXT = 8000;
 const LEGAL_EMAIL = 'bashperkhidmatuna@gmail.com';
 const OLD_LEGAL_EMAIL = 'ahmadsabirhimmat@gmail.com';
 
+// Seeded English/Pashto/Dari privacy copy if Mongo has no privacy-policy document yet.
 const DEFAULT_POLICY = {
   key: POLICY_KEY,
   title: {
@@ -97,6 +102,7 @@ const DEFAULT_POLICY = {
   ],
 };
 
+// Seeded terms copy (same shape as privacy: title, subtitle, sections).
 const DEFAULT_TERMS = {
   key: TERMS_KEY,
   title: {
@@ -197,6 +203,7 @@ const DEFAULT_TERMS = {
   ],
 };
 
+// Seeded Benawa University about copy (admin can edit later on /benawa).
 const DEFAULT_BENAWA = {
   key: BENAWA_KEY,
   title: {
@@ -249,6 +256,7 @@ const DEFAULT_BENAWA = {
   ],
 };
 
+// Trim and cap each language string so one huge paste cannot blow the document.
 const clip = (value, fallback = '') => {
   const next = typeof value === 'string' ? value.trim() : fallback;
   return next.slice(0, MAX_TEXT);
@@ -260,6 +268,7 @@ const normalizeLocalized = (value = {}, fallback = {}) => ({
   dr: clip(value.dr, fallback.dr || ''),
 });
 
+// What GET returns — no Mongo key internals the UI does not need.
 const toPublicPolicy = (doc) => ({
   id: doc._id,
   title: doc.title,
@@ -268,6 +277,7 @@ const toPublicPolicy = (doc) => ({
   updatedAt: doc.updatedAt,
 });
 
+// One-time text fixes on old privacy/terms rows (email + 119/102 wording).
 const rewriteLegalText = (value = '') =>
   String(value)
     .replaceAll(OLD_LEGAL_EMAIL, LEGAL_EMAIL)
@@ -369,6 +379,7 @@ const migrateTerms = async (doc) => {
   return doc;
 };
 
+// Load by key, or insert DEFAULT_* on first boot so About/Privacy are never empty.
 const ensureDocument = async (key, defaults, migrate) => {
   const existing = await Policy.findOne({ key });
   if (!existing) {
@@ -380,10 +391,12 @@ const ensureDocument = async (key, defaults, migrate) => {
   return existing;
 };
 
+// index.js calls these on boot so privacy, terms, and Benawa rows exist.
 const ensurePolicy = () => ensureDocument(POLICY_KEY, DEFAULT_POLICY, migratePrivacy);
 const ensureTerms = () => ensureDocument(TERMS_KEY, DEFAULT_TERMS, migrateTerms);
 const ensureBenawa = () => ensureDocument(BENAWA_KEY, DEFAULT_BENAWA);
 
+// Shared GET: load (or seed) the document, return public JSON. Used by phone, provider, admin.
 const getDocument = (ensure, loadError) => async (req, res) => {
   try {
     const document = await ensure();
@@ -394,6 +407,7 @@ const getDocument = (ensure, loadError) => async (req, res) => {
   }
 };
 
+// Shared PUT (admin): save en/ps/dr title + sections. English heading/body required on each section.
 const updateDocument = (ensure, labels) => async (req, res) => {
   try {
     const current = await ensure();
@@ -443,6 +457,7 @@ const updateDocument = (ensure, labels) => async (req, res) => {
   }
 };
 
+// GET/PUT /api/policy — privacy page.
 const getPolicy = getDocument(ensurePolicy, 'Unable to load privacy policy');
 const updatePolicy = updateDocument(ensurePolicy, {
   titleRequired: 'English policy title is required.',
@@ -450,6 +465,7 @@ const updatePolicy = updateDocument(ensurePolicy, {
   saveError: 'Unable to update privacy policy',
 });
 
+// GET/PUT /api/policy/terms — terms of use.
 const getTerms = getDocument(ensureTerms, 'Unable to load terms of use');
 const updateTerms = updateDocument(ensureTerms, {
   titleRequired: 'English terms title is required.',
@@ -457,6 +473,7 @@ const updateTerms = updateDocument(ensureTerms, {
   saveError: 'Unable to update terms of use',
 });
 
+// GET/PUT /api/policy/benawa — Benawa University CMS (not SiteContact HQ).
 const getBenawa = getDocument(ensureBenawa, 'Unable to load Benawa University info');
 const updateBenawa = updateDocument(ensureBenawa, {
   titleRequired: 'English Benawa title is required.',

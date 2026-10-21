@@ -9,7 +9,9 @@ import {
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useDesktopTable } from '../hooks/useDesktopTable.js';
 
+// Category options for critical hotline contacts (police, ambulance, etc.).
 const SERVICE_TYPES = ['police', 'ambulance', 'firefighters', 'hospital', 'pharmacy', 'clinic', 'ngo', 'rescue'];
+// Kandahar district options used when creating or editing a critical contact.
 const DISTRICTS = [
   'Kandahar City',
   'Dand',
@@ -30,6 +32,7 @@ const DISTRICTS = [
   'Arghistan',
 ];
 
+// Default blank form values for adding a new critical (119/102-style) contact.
 const emptyForm = {
   name: '',
   organization: '',
@@ -43,17 +46,27 @@ const emptyForm = {
   supportSms: false,
 };
 
+// Admin CMS page for creating, editing, and deleting critical emergency hotlines.
 const CriticalContactsPage = () => {
   const { t, tService, tDistrict } = useLanguage();
+  // True when the viewport is wide enough for the desktop table layout.
   const isDesktop = useDesktopTable();
+  // Published critical contacts loaded from the API.
   const [contacts, setContacts] = useState([]);
+  // Create/edit form fields for the contact currently being authored.
   const [form, setForm] = useState(emptyForm);
+  // Mongo id of the contact being edited, or null when adding a new one.
   const [editingId, setEditingId] = useState(null);
+  // True while the contact list is loading.
   const [loading, setLoading] = useState(true);
+  // True while create/update is saving.
   const [saving, setSaving] = useState(false);
+  // Error message from load, save, or delete failures.
   const [error, setError] = useState('');
+  // Success message after a contact is added or updated.
   const [success, setSuccess] = useState('');
 
+  // Fetches the critical contacts list, optionally abortable via signal.
   const loadContacts = (signal) =>
     fetchCriticalContacts({ signal })
       .then(setContacts)
@@ -75,16 +88,19 @@ const CriticalContactsPage = () => {
     return () => controller.abort();
   }, []);
 
+  // Syncs a form input or checkbox change into local form state.
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
     setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
+  // Clears the form and exits edit mode so the admin can add a new contact.
   const resetForm = () => {
     setForm(emptyForm);
     setEditingId(null);
   };
 
+  // Loads an existing contact into the form for editing.
   const startEdit = (contact) => {
     setEditingId(contact._id);
     setForm({
@@ -103,6 +119,7 @@ const CriticalContactsPage = () => {
     setError('');
   };
 
+  // Creates or updates the critical contact, then refreshes the published list.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setSaving(true);
@@ -126,6 +143,7 @@ const CriticalContactsPage = () => {
     }
   };
 
+  // Confirms and deletes a critical contact, resetting the form if it was being edited.
   const handleDelete = async (id) => {
     const confirmed = window.confirm(t('deleteCriticalConfirm'));
     if (!confirmed) {

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="840" viewBox="0 0 1100 840">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="550" y="32" text-anchor="middle" fill="#ecfdf5" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Complete Feature Flow — Listing to Call</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <g>
+    <rect x="20" y="58" width="1060" height="250" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="38" y="82" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">PROVIDER WEBSITE</text>
+  </g>
+<g>
+    <rect x="20" y="330" width="1060" height="170" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="38" y="354" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">ADMIN WEBSITE</text>
+  </g>
+<g>
+    <rect x="20" y="530" width="1060" height="280" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="38" y="554" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">MOBILE APP</text>
+  </g>
+<line x1="280" y1="131" x2="310" y2="131" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="131" x2="580" y2="131" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="820" y1="131" x2="850" y2="132" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="955" y1="180" x2="565" y2="200" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="955" y1="180" x2="160" y2="370" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="280" y1="415" x2="310" y2="415" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="415" x2="580" y2="415" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="820" y1="415" x2="850" y2="418" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="955" y1="466" x2="160" y2="570" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="280" y1="615" x2="310" y2="615" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="615" x2="580" y2="615" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="820" y1="615" x2="850" y2="618" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="955" y1="666" x2="160" y2="690" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="280" y1="729" x2="310" y2="729" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="729" x2="580" y2="729" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="820" y1="729" x2="850" y2="729" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<g>
+      <rect x="40" y="92" width="240" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="160" y="120" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">1. Add Contact form</text>
+<text x="160" y="138" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">AddContact.jsx</text>
+    </g>
+<g>
+      <rect x="310" y="92" width="240" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="430" y="120" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">2. POST /api/providers</text>
+<text x="430" y="138" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">JWT + CSRF + image</text>
+    </g>
+<g>
+      <rect x="580" y="92" width="240" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="700" y="120" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">3. createProviderProfile</text>
+<text x="700" y="138" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">status = pending</text>
+    </g>
+<g>
+      <ellipse cx="955" cy="98" rx="105" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <rect x="850" y="98" width="210" height="68" fill="#0b3d1c"/>
+      <ellipse cx="955" cy="166" rx="105" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="850" y1="98" x2="850" y2="166" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="1060" y1="98" x2="1060" y2="166" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="955" y="134" text-anchor="middle" fill="#86efac" font-size="15" font-weight="700" font-family="Segoe UI, Arial, sans-serif">MongoDB</text>
+      <text x="955" y="152" text-anchor="middle" fill="#86efac" font-size="12" font-family="Segoe UI, Arial, sans-serif">pending listing</text>
+    </g>
+<g>
+      <rect x="310" y="200" width="510" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="565" y="228" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">4. Provider sees Await approval</text>
+<text x="565" y="246" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">201 Created</text>
+    </g>
+<g>
+      <rect x="40" y="370" width="240" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="160" y="398" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">5. Admin Providers page</text>
+<text x="160" y="416" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">GET /api/providers</text>
+    </g>
+<g>
+      <rect x="310" y="370" width="240" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="430" y="398" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">6. PATCH /status</text>
+<text x="430" y="416" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Approve</text>
+    </g>
+<g>
+      <rect x="580" y="370" width="240" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="700" y="398" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">7. reviewProviderStatus</text>
+<text x="700" y="416" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">status = approved</text>
+    </g>
+<g>
+      <ellipse cx="955" cy="384" rx="105" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <rect x="850" y="384" width="210" height="68" fill="#0b3d1c"/>
+      <ellipse cx="955" cy="452" rx="105" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="850" y1="384" x2="850" y2="452" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="1060" y1="384" x2="1060" y2="452" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="955" y="420" text-anchor="middle" fill="#86efac" font-size="15" font-weight="700" font-family="Segoe UI, Arial, sans-serif">MongoDB</text>
+      <text x="955" y="438" text-anchor="middle" fill="#86efac" font-size="12" font-family="Segoe UI, Arial, sans-serif">approved listing</text>
+    </g>
+<g>
+      <rect x="40" y="570" width="240" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="160" y="598" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">8. Citizen opens category</text>
+<text x="160" y="616" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">loadContacts</text>
+    </g>
+<g>
+      <rect x="310" y="570" width="240" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="430" y="598" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">9. GET /directory/contacts</text>
+<text x="430" y="616" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Bearer beneficiary JWT</text>
+    </g>
+<g>
+      <rect x="580" y="570" width="240" height="90" rx="45" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="700" y="598" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">10. approved only</text>
+<text x="700" y="616" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">buildDirectoryFilters</text>
+    </g>
+<g>
+      <ellipse cx="955" cy="584" rx="105" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <rect x="850" y="584" width="210" height="68" fill="#0b3d1c"/>
+      <ellipse cx="955" cy="652" rx="105" ry="14" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="850" y1="584" x2="850" y2="652" stroke="#0b3d1c" stroke-width="2"/>
+      <line x1="1060" y1="584" x2="1060" y2="652" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="955" y="620" text-anchor="middle" fill="#86efac" font-size="15" font-weight="700" font-family="Segoe UI, Arial, sans-serif">MongoDB</text>
+      <text x="955" y="638" text-anchor="middle" fill="#86efac" font-size="12" font-family="Segoe UI, Arial, sans-serif">approved row</text>
+    </g>
+<g>
+      <rect x="40" y="690" width="240" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="160" y="734" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">11. ContactCard appears</text>
+    </g>
+<g>
+      <rect x="310" y="690" width="240" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="430" y="718" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">12. Tap Call</text>
+<text x="430" y="736" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">POST /api/calls</text>
+    </g>
+<g>
+      <rect x="580" y="690" width="240" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="700" y="718" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">13. CallEvent saved</text>
+<text x="700" y="736" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">metadata only</text>
+    </g>
+<g>
+      <rect x="850" y="690" width="210" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="955" y="718" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">14. Phone dialer</text>
+<text x="955" y="736" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">tel: number</text>
+    </g>
+</svg>

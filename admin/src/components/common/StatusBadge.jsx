@@ -1,5 +1,6 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
 
+// Maps status / priority strings to badge color modifier classes.
 const palette = {
   approved: 'badge--positive',
   active: 'badge--positive',
@@ -19,12 +20,16 @@ const palette = {
   closed: 'badge--positive',
 };
 
+// Colored status chip that localizes the label via tStatus for providers, calls, and related records.
 const StatusBadge = ({ value }) => {
+  // Status translator from the language context.
   const { tStatus } = useLanguage();
   if (!value) {
     return null;
   }
+  // Lowercased status key used for palette lookup and translation.
   const normalized = value.toLowerCase();
+  // CSS tone class for this status, or muted when unknown.
   const tone = palette[normalized] || 'badge--muted';
   return <span className={`badge ${tone}`}>{tStatus(normalized)}</span>;
 };

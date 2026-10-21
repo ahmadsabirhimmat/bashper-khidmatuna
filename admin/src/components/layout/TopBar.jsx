@@ -3,6 +3,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import ThemeToggle from '../common/ThemeToggle.jsx';
 
+// Formats the current date and time for the top bar using a locale that matches the UI language.
 const formatDateTime = (date, language) =>
   new Intl.DateTimeFormat(language === 'dr' ? 'fa-AF' : language === 'ps' ? 'ps-AF' : 'en-US', {
     dateStyle: 'full',
@@ -10,9 +11,13 @@ const formatDateTime = (date, language) =>
     hour12: true,
   }).format(date);
 
+// Admin header with mobile menu toggle, hub title, live timestamp, theme toggle, identity, and sign out.
 const TopBar = ({ menuOpen = false, onMenuToggle }) => {
+  // Signed-in admin user and logout action from auth context.
   const { user, logout } = useAuth();
+  // Active language and translator for top-bar copy.
   const { language, translate } = useLanguage();
+  // Localized date/time string recomputed when the language changes.
   const timestamp = useMemo(() => formatDateTime(new Date(), language), [language]);
 
   return (

@@ -22,3 +22,9 @@ const callEventSchema = new mongoose.Schema(
 callEventSchema.index({ calledAt: -1, serviceType: 1 });
 
 module.exports = mongoose.model('CallEvent', callEventSchema);
+
+
+// This file is the blueprint for a call log row. Collection: callevents.
+
+// It does not store the phone conversation. It stores: “someone tapped Call on this number, at this time.”
+

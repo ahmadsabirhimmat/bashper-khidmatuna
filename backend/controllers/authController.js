@@ -24,13 +24,19 @@ const {
   APP_GOOGLE_RETURN,
 } = require('../utils/googleOAuth');
 
+// Password login never returns a JWT. verifyOtp (or Google) does.
+// Same email can be a phone user AND a provider user (unique is email + role).
+
+// OTP lives 10 minutes. Five wrong guesses delete it (then the user must request a new code).
 const OTP_TTL_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
-/** Session tokens stay valid until the client logs out (no time-based expiry). */
+// Session JWT after a successful OTP (login or register). Payload is only { id, role }.
+// No expiresIn: the token stays valid until logout or the user clears app data.
 const generateToken = (userId, role) =>
   jwt.sign({ id: userId, role }, process.env.JWT_SECRET);
 
+// Short-lived JWT for "set a new password" only. Not a login token. Expires in 10 minutes.
 const generateResetToken = (userId, email) =>
   jwt.sign(
     { id: userId, email, purpose: 'reset' },
@@ -38,6 +44,7 @@ const generateResetToken = (userId, email) =>
     { expiresIn: '10m' }
   );
 
+// Safe user JSON for the client — never includes the password hash.
 const toUserResponse = (user) => ({
   id: user._id,
   role: user.role,
@@ -52,11 +59,13 @@ const toUserResponse = (user) => ({
 
 const AUTH_ROLES = User.ROLES || ['admin', 'provider', 'beneficiary'];
 
+// Same email can exist once per role (mobile + provider). Empty string = "role not sent".
 const normalizeRole = (value) => {
   const role = String(value || '').trim().toLowerCase();
   return AUTH_ROLES.includes(role) ? role : '';
 };
 
+// Latest OTP row for this email + purpose (+ role when the client sent one).
 const findOtpDoc = async (email, purpose, role) => {
   if (role) {
     const scoped = await EmailOtp.findOne({ email, purpose, role }).sort({ createdAt: -1 });
@@ -72,6 +81,7 @@ const findOtpDoc = async (email, purpose, role) => {
   return EmailOtp.findOne({ email, purpose }).sort({ createdAt: -1 });
 };
 
+// Remove used or replaced OTP rows so an old code cannot be reused.
 const deleteOtps = (email, purpose, role) => {
   const filter = { email, purpose };
   if (role) {
@@ -82,11 +92,13 @@ const deleteOtps = (email, purpose, role) => {
   return EmailOtp.deleteMany(filter);
 };
 
+// On account delete: wipe OTP rows for this email/role and any row that stored this userId.
 const deleteOtpsForUser = (user) =>
   EmailOtp.deleteMany({
     $or: [{ email: user.email, role: user.role }, { 'payload.userId': user._id.toString() }],
   });
 
+// After OTP succeeds, find the User. Prefer payload.userId, then email + role.
 const resolveUserFromOtp = async (otpDoc, email) => {
   if (otpDoc?.payload?.userId) {
     const byId = await User.findById(otpDoc.payload.userId);
@@ -102,6 +114,8 @@ const resolveUserFromOtp = async (otpDoc, email) => {
   return users.length === 1 ? users[0] : null;
 };
 
+// Login lookup. If the client sent a role, use email+role.
+// If not, and the email exists on more than one app, pick the account whose password matches.
 const findUserForLogin = async (email, role, password) => {
   if (role) {
     return User.findOne({ email, role });
@@ -131,10 +145,13 @@ const findUserForLogin = async (email, role, password) => {
   throw error;
 };
 
+// Store SHA-256 of the 6-digit code, not the plain code (so a DB leak is not the OTP itself).
 const hashOtp = (code) => crypto.createHash('sha256').update(String(code)).digest('hex');
 
+// Random 6-digit string, e.g. "482917".
 const createOtpCode = () => String(Math.floor(100000 + Math.random() * 900000));
 
+// Map mail/SMTP failures to a clear 503 for the UI (Render free often blocks Gmail SMTP).
 const respondMailError = (res, error, fallbackMessage) => {
   if (error.code === 'EMAIL_NOT_CONFIGURED') {
     return res.status(503).json({ message: error.message });
@@ -160,6 +177,8 @@ const respondMailError = (res, error, fallbackMessage) => {
   return res.status(500).json({ message: fallbackMessage });
 };
 
+// Create a new OTP: delete the old one, save the hash, email the plain code.
+// purpose is 'login' | 'register' | 'reset'.
 const issueOtp = async ({ email, purpose, payload, role }) => {
   const code = createOtpCode();
   const normalizedEmail = email.trim().toLowerCase();
@@ -187,6 +206,9 @@ const issueOtp = async ({ email, purpose, payload, role }) => {
   return { email: normalizedEmail, expiresInMinutes: 10 };
 };
 
+// POST /api/auth/register — new phone (beneficiary) or provider account.
+// Admin cannot self-register (ensureAdminUser creates the admin at boot).
+// User is saved as pending + emailVerified false. JWT is NOT issued here; OTP comes next.
 const registerUser = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -195,6 +217,7 @@ const registerUser = async (req, res) => {
 
   const { fullName, organization, email, phoneNumber, password, role = 'beneficiary' } = req.body;
 
+  // Panel note: only ensureAdminUser() may create an admin — never this endpoint.
   if (role === 'admin') {
     return res.status(403).json({ message: 'Direct admin registration not permitted' });
   }
@@ -203,6 +226,7 @@ const registerUser = async (req, res) => {
     const normalizedEmail = email.trim().toLowerCase();
     const existingUser = await User.findOne({ email: normalizedEmail, role });
     if (existingUser) {
+      // Same email+role already exists. If they never verified email, resend OTP instead of 409.
       if (
         (role === 'beneficiary' || role === 'provider') &&
         existingUser.role === role &&
@@ -224,7 +248,8 @@ const registerUser = async (req, res) => {
       return res.status(409).json({ message: 'Account already exists for this email' });
     }
 
-    // Beneficiaries and providers must verify email OTP before account access.
+    // Unique is email+role, so the same person can have a phone account AND a provider account.
+    // Beneficiaries and providers must verify email OTP before they get a JWT.
     if (role === 'beneficiary' || role === 'provider') {
       const user = await User.create({
         fullName,
@@ -245,6 +270,7 @@ const registerUser = async (req, res) => {
           payload: { userId: user._id.toString(), role },
         });
       } catch (otpError) {
+        // If email failed, delete the pending user so they can register again cleanly.
         await user.deleteOne();
         throw otpError;
       }
@@ -260,6 +286,7 @@ const registerUser = async (req, res) => {
     return res.status(400).json({ message: 'Invalid registration role' });
   } catch (error) {
     if (error.code === 11000) {
+      // Mongo duplicate key (email+role unique index).
       return res.status(409).json({ message: 'Account already exists for this email' });
     }
     console.error('Register error:', error.message);
@@ -267,11 +294,13 @@ const registerUser = async (req, res) => {
   }
 };
 
+// Web + Android Google client IDs that may appear in the ID token `aud` field.
 const googleAudiences = () =>
   [process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_ANDROID_CLIENT_ID]
     .map((value) => String(value || '').trim())
     .filter(Boolean);
 
+// Prove the Google ID token is really from Google and meant for our app client IDs.
 const verifyGoogleIdToken = async (idToken) => {
   const audiences = googleAudiences();
   if (!audiences.length) {
@@ -292,6 +321,7 @@ const verifyGoogleIdToken = async (idToken) => {
   return payload;
 };
 
+// Only these redirect URIs may exchange a Google `code` (stops a stolen code going to another site).
 const allowedGoogleRedirects = () =>
   new Set(
     [
@@ -301,6 +331,8 @@ const allowedGoogleRedirects = () =>
     ].filter(Boolean)
   );
 
+// Find or create a User from a verified Google payload, then issue a session JWT (no OTP).
+// Admin/provider cannot be auto-created here unless allowCreate is true.
 const upsertGoogleUser = async (payload, requestedRole, options = {}) => {
   const role = normalizeRole(requestedRole) || 'beneficiary';
   const allowCreate = role === 'beneficiary' ? true : Boolean(options.allowCreate);
@@ -351,6 +383,7 @@ const upsertGoogleUser = async (payload, requestedRole, options = {}) => {
     user.lastLoginAt = new Date();
     await user.save();
   } else if (role === 'admin' || !allowCreate) {
+    // Do not invent an admin or provider from Google; they must already exist.
     const error = new Error(
       role === 'admin'
         ? 'No admin account exists for this Google email.'
@@ -377,6 +410,7 @@ const upsertGoogleUser = async (payload, requestedRole, options = {}) => {
   };
 };
 
+// Browser/PKCE: trade Google's one-time `code` for an ID token, then verify it.
 const exchangeGoogleCode = async (code, codeVerifier, redirectUri) => {
   const clientId = String(process.env.GOOGLE_CLIENT_ID || '').trim();
   const clientSecret = String(process.env.GOOGLE_CLIENT_SECRET || '').trim();
@@ -403,6 +437,8 @@ const exchangeGoogleCode = async (code, codeVerifier, redirectUri) => {
   return verifyGoogleIdToken(tokens.id_token);
 };
 
+// POST /api/auth/google — mainly the phone app: send Google's ID token.
+// Can also accept a PKCE code from a web-style flow. Returns JWT immediately (Google already verified email).
 const loginWithGoogle = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -417,6 +453,7 @@ const loginWithGoogle = async (req, res) => {
     const role = normalizeRole(req.body.role) || 'beneficiary';
     const allowCreate = role === 'beneficiary' ? true : req.body.allowCreate === true;
 
+    // Native app sends idToken. Web/PKCE sends code + verifier instead.
     const payload = idToken
       ? await verifyGoogleIdToken(idToken)
       : code && codeVerifier && redirectUri
@@ -437,6 +474,8 @@ const loginWithGoogle = async (req, res) => {
   }
 };
 
+// POST /api/auth/login — check email + password with bcrypt.
+// Does NOT issue a JWT. Sends a 6-digit email OTP. JWT comes from verifyOtp.
 const loginUser = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -462,11 +501,13 @@ const loginUser = async (req, res) => {
     }
 
     if (user.googleId && !user.password) {
+      // This account was created with Google only — there is no password to check.
       return res.status(400).json({
         message: 'This account uses Google sign-in. Tap Continue with Google.',
       });
     }
 
+    // bcrypt compare (salt 8, hashed in User.js pre-save). Wrong password → 401, no OTP sent.
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
       return res.status(401).json({ message: 'Invalid credentials' });
@@ -496,6 +537,9 @@ const loginUser = async (req, res) => {
   }
 };
 
+// POST /api/auth/verify-otp — compare SHA-256(code) to codeHash.
+// Code is valid 10 minutes and at most 5 wrong tries.
+// login/register → session JWT. reset → 10-minute reset JWT (not logged in yet).
 const verifyOtp = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -524,6 +568,7 @@ const verifyOtp = async (req, res) => {
       return res.status(429).json({ message: 'Too many invalid attempts. Request a new code.' });
     }
 
+    // Hash the typed code the same way we stored it. Never compare the plain 6 digits in Mongo.
     if (otpDoc.codeHash !== hashOtp(code)) {
       otpDoc.attempts += 1;
       await otpDoc.save();
@@ -554,6 +599,7 @@ const verifyOtp = async (req, res) => {
     let user;
 
     if (purpose === 'register') {
+      // First-time signup: mark email verified and status active, then issue session JWT.
       user = await resolveUserFromOtp(otpDoc, email);
       if (!user) {
         await otpDoc.deleteOne();
@@ -564,6 +610,7 @@ const verifyOtp = async (req, res) => {
       user.lastLoginAt = new Date();
       await user.save();
     } else {
+      // purpose === 'login' (and any other non-reset): same JWT after OTP.
       user = await resolveUserFromOtp(otpDoc, email);
       if (!user) {
         await otpDoc.deleteOne();
@@ -582,6 +629,7 @@ const verifyOtp = async (req, res) => {
 
     await deleteOtps(email, purpose, user.role);
 
+    // This is the only password-login path that creates the session JWT.
     const token = generateToken(user._id, user.role);
     res.json({
       token,
@@ -593,6 +641,8 @@ const verifyOtp = async (req, res) => {
   }
 };
 
+// POST /api/auth/forgot-password — if the email exists, send a reset OTP.
+// Does not log the user in. After OTP, verifyOtp returns a 10-minute reset JWT.
 const forgotPassword = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -609,6 +659,7 @@ const forgotPassword = async (req, res) => {
     } else {
       const users = await User.find({ email: normalizedEmail });
       if (users.length > 1) {
+        // Same email on mobile and provider — client must send role so we know which account.
         return res.status(400).json({
           message:
             'This email is used on more than one app. Reset the password from the mobile app, provider portal, or admin console.',
@@ -642,6 +693,8 @@ const forgotPassword = async (req, res) => {
   }
 };
 
+// POST /api/auth/reset-password — body has email + resetToken + new password.
+// resetToken must be the 10-minute JWT from verifyOtp(purpose=reset), not the session JWT.
 const resetPassword = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -677,7 +730,7 @@ const resetPassword = async (req, res) => {
     if (user.status === 'pending') {
       user.status = 'active';
     }
-    await user.save();
+    await user.save(); // User.js pre-save hashes the new password with bcrypt.
 
     await deleteOtps(normalizedEmail, 'reset', user.role);
 
@@ -690,6 +743,8 @@ const resetPassword = async (req, res) => {
   }
 };
 
+// POST /api/auth/resend-otp — only if an OTP row already exists for this email/purpose.
+// Deletes the old code and emails a new 6-digit code (same 10 min / 5 tries rules).
 const resendOtp = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -725,6 +780,7 @@ const resendOtp = async (req, res) => {
   }
 };
 
+// GET /api/auth/me — needs authenticate middleware (Bearer JWT). Returns profile without password.
 const getCurrentUser = async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('-password');
@@ -738,6 +794,7 @@ const getCurrentUser = async (req, res) => {
   }
 };
 
+// PATCH or PUT /api/auth/me — logged-in user updates fullName and phoneNumber only.
 const updateProfile = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -763,6 +820,8 @@ const updateProfile = async (req, res) => {
   }
 };
 
+// DELETE /api/auth/delete — remove this User, their ProviderProfile rows, and OTP rows.
+// Does NOT delete CallEvent history (admin call log can still show old taps).
 const deleteAccount = async (req, res) => {
   try {
     const user = await User.findById(req.user.id);
@@ -770,6 +829,7 @@ const deleteAccount = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
+    // Listings owned by this user (provider) — delete files then Mongo rows.
     const ownedContacts = await ProviderProfile.find({ owner: user._id });
     ownedContacts.forEach((contact) => {
       deleteUploadedFile(contact.imageUrl);
@@ -778,6 +838,7 @@ const deleteAccount = async (req, res) => {
     await ProviderProfile.deleteMany({ owner: user._id });
     await deleteOtpsForUser(user);
     await user.deleteOne();
+    // CallEvent rows are left in place on purpose.
 
     res.json({ message: 'Account and all related contacts deleted' });
   } catch (error) {
@@ -786,6 +847,8 @@ const deleteAccount = async (req, res) => {
   }
 };
 
+// POST /api/auth/google/start — admin/provider website.
+// Creates an in-memory PKCE ticket and returns Google's auth URL. JWT is not issued yet.
 const startGoogleLogin = async (req, res) => {
   try {
     const clientId = String(process.env.GOOGLE_CLIENT_ID || '').trim();
@@ -803,6 +866,7 @@ const startGoogleLogin = async (req, res) => {
     }
 
     const { verifier, challenge } = pkcePair();
+    // Ticket is in RAM (not Mongo). Server restart during Google login expires the flow.
     const ticketId = createTicket(verifier, { role, returnTo, allowCreate });
     const params = new URLSearchParams({
       client_id: clientId,
@@ -826,6 +890,8 @@ const startGoogleLogin = async (req, res) => {
   }
 };
 
+// GET /api/auth/google/callback — Google redirects the browser here with ?code=&state=.
+// Completes PKCE, upserts the user, stores JWT on the ticket, then the website polls getGoogleTicket.
 const googleOAuthCallback = async (req, res) => {
   const ticketId = String(req.query.state || '').trim();
   const code = String(req.query.code || '').trim();
@@ -866,7 +932,7 @@ const googleOAuthCallback = async (req, res) => {
     const session = await upsertGoogleUser(payload, ticket.role, {
       allowCreate: ticket.allowCreate,
     });
-    completeTicket(ticketId, { status: 'ready', ...session });
+    completeTicket(ticketId, { status: 'ready', ...session }); // website will read token via getGoogleTicket
     return res.type('html').send(
       htmlPage('Signed in', 'Returning to Bashper Khidmatuna…', {
         redirectTo: redirectFor('ready'),
@@ -878,6 +944,7 @@ const googleOAuthCallback = async (req, res) => {
   }
 };
 
+// GET /api/auth/google/ticket/:ticketId — website polls until status is ready, then receives JWT.
 const getGoogleTicket = async (req, res) => {
   const ticket = getTicket(String(req.params.ticketId || '').trim());
   if (!ticket) {

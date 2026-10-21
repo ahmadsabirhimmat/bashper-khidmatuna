@@ -1,3 +1,6 @@
+// Admin CRUD for 119/102 and extra hotlines (CriticalContact).
+// The phone reads the same numbers via directoryController, not these handlers.
+
 const { validationResult } = require('express-validator');
 const CriticalContact = require('../models/CriticalContact');
 const {
@@ -14,6 +17,7 @@ const formatValidationErrors = (errors) => {
   };
 };
 
+// Unique-ish slug for the hotline row (not shown as the citizen's Mongo _id).
 const slugFromPayload = (name, phoneNumber) => {
   const base = `${name || 'critical'}-${phoneNumber || Date.now()}`
     .toLowerCase()
@@ -23,6 +27,7 @@ const slugFromPayload = (name, phoneNumber) => {
   return `critical-${base || Date.now()}`;
 };
 
+// GET /api/critical-contacts — admin list. ensureCriticalContacts seeds 119/102 if empty.
 const listAdminCriticalContacts = async (req, res) => {
   try {
     const contacts = await ensureCriticalContacts();
@@ -33,6 +38,7 @@ const listAdminCriticalContacts = async (req, res) => {
   }
 };
 
+// POST /api/critical-contacts — admin adds a hotline. Immediately visible on the phone critical list.
 const createCriticalContact = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -62,6 +68,7 @@ const createCriticalContact = async (req, res) => {
   }
 };
 
+// PUT /api/critical-contacts/:id — admin edits 119/102 or an extra line.
 const updateCriticalContact = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -95,6 +102,7 @@ const updateCriticalContact = async (req, res) => {
   }
 };
 
+// DELETE /api/critical-contacts/:id — admin removes a hotline (including a seeded one if they choose).
 const deleteCriticalContact = async (req, res) => {
   try {
     const contact = await CriticalContact.findById(req.params.id);

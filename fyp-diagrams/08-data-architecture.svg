@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1290" viewBox="0 0 1100 1290">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="550" y="32" text-anchor="middle" fill="#ecfdf5" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Part 5 — Apps, API, and MongoDB collections</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <g>
+    <rect x="30" y="50" width="1040" height="120" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="48" y="74" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">APPLICATIONS — no MongoDB drivers</text>
+  </g>
+<g>
+    <rect x="30" y="840" width="1040" height="430" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="48" y="864" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">MONGODB</text>
+  </g>
+<text x="550" y="1240" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Segoe UI, Arial, sans-serif">Solid arrow = Mongoose ObjectId ref. Dashed = logical match only. Policy and SiteContact have no user foreign key.</text>
+  <text x="550" y="1262" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Segoe UI, Arial, sans-serif">Frontends never open MongoDB. Controllers never call populate().</text>
+<line x1="205" y1="154" x2="400" y2="200" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="154" x2="550" y2="200" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="509.2" y="159" width="91.6" height="16" rx="4" fill="#000000"/>
+       <text x="550" y="171" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">HTTPS + JSON</text>
+<line x1="895" y1="154" x2="700" y2="200" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="270" x2="550" y2="300" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="378" x2="550" y2="410" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="488" x2="550" y2="520" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="598" x2="550" y2="630" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="700" x2="550" y2="730" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="800" x2="170" y2="880" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="800" x2="430" y2="880" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="800" x2="690" y2="880" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="800" x2="940" y2="880" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="290" y1="923" x2="310" y2="923" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="245.6" y="905" width="118.8" height="16" rx="4" fill="#000000"/>
+       <text x="300" y="917" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">owner (required)</text>
+<line x1="290" y1="908" x2="570" y2="908" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/><rect x="372.2" y="890" width="125.6" height="16" rx="4" fill="#000000"/>
+       <text x="430" y="902" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">caller (optional)</text>
+<line x1="170" y1="966" x2="830" y2="920" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/><rect x="459.2" y="925" width="91.6" height="16" rx="4" fill="#000000"/>
+       <text x="500" y="937" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">email + role</text>
+<line x1="430" y1="966" x2="170" y2="1020" stroke-width="2" stroke-dasharray="7 5" stroke="#86efac" marker-end="url(#arrowBlue)"/><rect x="235.4" y="975" width="139.2" height="16" rx="4" fill="#000000"/>
+       <text x="300" y="987" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">merged in directory</text>
+<g>
+      <rect x="50" y="82" width="310" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="205" y="110" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Mobile App</text>
+<text x="205" y="128" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Expo / React Native</text>
+    </g>
+<g>
+      <rect x="395" y="82" width="310" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="110" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Admin Website</text>
+<text x="550" y="128" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Vite + React</text>
+    </g>
+<g>
+      <rect x="740" y="82" width="310" height="72" rx="36" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="895" y="110" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Provider Website</text>
+<text x="895" y="128" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Vite + React</text>
+    </g>
+<g>
+      <rect x="250" y="200" width="600" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="228" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">REST API</text>
+<text x="550" y="246" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">HTTPS + JSON  |  same backend</text>
+    </g>
+<g>
+      <rect x="250" y="300" width="600" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="328" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Middleware</text>
+<text x="550" y="346" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Helmet / CORS / rate limits / CSRF</text>
+    </g>
+<g>
+      <rect x="250" y="410" width="600" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="438" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Routes</text>
+<text x="550" y="456" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">/api/auth  providers  directory  calls  users  policy  site</text>
+    </g>
+<g>
+      <rect x="250" y="520" width="600" height="78" rx="39" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="548" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Authentication / Authorization</text>
+<text x="550" y="566" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">JWT authenticate  +  authorizeRoles  +  owner checks</text>
+    </g>
+<g>
+      <rect x="250" y="630" width="600" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="658" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Controllers</text>
+<text x="550" y="676" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Business rules and Mongoose calls</text>
+    </g>
+<g>
+      <rect x="250" y="730" width="600" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="758" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Mongoose ODM</text>
+<text x="550" y="776" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">7 schemas in backend/models/</text>
+    </g>
+<g>
+      <rect x="50" y="880" width="240" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="170" y="908" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">users</text>
+<text x="170" y="926" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">User</text>
+    </g>
+<g>
+      <rect x="310" y="880" width="240" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="430" y="908" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">providerprofiles</text>
+<text x="430" y="926" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">ProviderProfile</text>
+    </g>
+<g>
+      <rect x="570" y="880" width="240" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="690" y="908" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">callevents</text>
+<text x="690" y="926" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">CallEvent</text>
+    </g>
+<g>
+      <rect x="830" y="880" width="220" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="940" y="908" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">emailotps</text>
+<text x="940" y="926" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">EmailOtp</text>
+    </g>
+<g>
+      <rect x="50" y="1020" width="240" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="170" y="1048" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">criticalcontacts</text>
+<text x="170" y="1066" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">119 / 102  |  no user ref</text>
+    </g>
+<g>
+      <rect x="310" y="1020" width="240" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="430" y="1048" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">policies</text>
+<text x="430" y="1066" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">CMS  |  unique key</text>
+    </g>
+<g>
+      <rect x="570" y="1020" width="240" height="86" rx="43" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="690" y="1048" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">sitecontacts</text>
+<text x="690" y="1066" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">HQ contact  |  unique key</text>
+    </g>
+</svg>

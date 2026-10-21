@@ -1,14 +1,21 @@
 const crypto = require('crypto');
 
+// CSRF header
 const CSRF_HEADER = 'x-csrf-token';
+// token TTL in milliseconds 
 const TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
+// safe methods
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
-
+// get the secret
+// if CSRF_SECRET is not set, use JWT_SECRET or fallback to 'dev-csrf-secret'
 const getSecret = () => process.env.CSRF_SECRET || process.env.JWT_SECRET || 'dev-csrf-secret';
-
+// create the signature by signing the payload
 const sign = (payload) =>
   crypto.createHmac('sha256', getSecret()).update(payload).digest('base64url');
 
+
+
+// create the token by signing the payload
 const issueCsrfToken = () => {
   const payload = Buffer.from(
     JSON.stringify({
@@ -19,6 +26,7 @@ const issueCsrfToken = () => {
   return `${payload}.${sign(payload)}`;
 };
 
+// verify the token by checking the signature
 const verifyCsrfToken = (token) => {
   if (!token || typeof token !== 'string') {
     return false;
@@ -43,6 +51,7 @@ const verifyCsrfToken = (token) => {
   }
 };
 
+// skip CSRF protection for safe methods
 const shouldSkipCsrf = (req) => {
   if (SAFE_METHODS.has(req.method.toUpperCase())) {
     return true;
@@ -51,6 +60,7 @@ const shouldSkipCsrf = (req) => {
   return path === '/api/csrf-token' || path === '/health';
 };
 
+// CSRF protection middleware
 const csrfProtection = (req, res, next) => {
   if (shouldSkipCsrf(req)) {
     return next();
@@ -65,6 +75,7 @@ const csrfProtection = (req, res, next) => {
   return next();
 };
 
+// get the CSRF token
 const getCsrfToken = (req, res) => {
   res.json({
     csrfToken: issueCsrfToken(),

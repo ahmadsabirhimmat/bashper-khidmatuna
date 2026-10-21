@@ -1,6 +1,7 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
 
+// Sun icon for the light-theme option in chip or icon toggles.
 const SunIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <circle cx="12" cy="12" r="4" />
@@ -8,6 +9,7 @@ const SunIcon = () => (
   </svg>
 );
 
+// Moon icon for the dark-theme option in chip or icon toggles.
 const MoonIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path
@@ -18,8 +20,11 @@ const MoonIcon = () => (
   </svg>
 );
 
+// Light/dark appearance control; chip pair by default, or a compact icon button when variant is "icon".
 const ThemeToggle = ({ variant = 'chips' }) => {
+  // Theme state and setters from the shared theme context.
   const { theme, setTheme, toggleTheme } = useTheme();
+  // Translator for theme button labels and aria text.
   const { t } = useLanguage();
 
   if (variant === 'icon') {

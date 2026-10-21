@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1220" viewBox="0 0 1100 1220">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="550" y="32" text-anchor="middle" fill="#ecfdf5" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Authentication Flow</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <g>
+    <rect x="20" y="250" width="340" height="430" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="38" y="274" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">EMAIL + PASSWORD + OTP</text>
+  </g>
+<g>
+    <rect x="380" y="250" width="340" height="430" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="398" y="274" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">ANDROID GOOGLE</text>
+  </g>
+<g>
+    <rect x="740" y="250" width="340" height="430" rx="18" fill="#000000" stroke="#86efac" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <text x="758" y="274" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.2" font-family="Segoe UI, Arial, sans-serif">WEB GOOGLE (Admin / Provider)</text>
+  </g>
+<line x1="550" y1="122" x2="550" y2="148" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<path d="M 550 226 L 550 258 L 190 258 L 190 290" fill="none" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><text x="198" y="254" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">Email</text>
+<line x1="550" y1="226" x2="550" y2="290" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><rect x="502.4" y="240" width="105.2" height="16" rx="4" fill="#000000"/>
+       <text x="550" y="252" text-anchor="middle" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">Android Google</text>
+<path d="M 550 226 L 550 258 L 910 258 L 910 290" fill="none" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><text x="918" y="254" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">Web Google</text>
+<line x1="190" y1="360" x2="190" y2="380" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="190" y1="444" x2="190" y2="464" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="190" y1="534" x2="190" y2="554" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="360" x2="550" y2="380" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="444" x2="550" y2="464" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="534" x2="550" y2="554" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="910" y1="360" x2="910" y2="380" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="910" y1="444" x2="910" y2="464" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="910" y1="534" x2="910" y2="554" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="190" y1="624" x2="470" y2="710" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="624" x2="550" y2="710" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="910" y1="624" x2="630" y2="710" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="780" x2="550" y2="810" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="880" x2="550" y2="910" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<line x1="550" y1="980" x2="550" y2="1010" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/>
+<path d="M 550 1080 L 550 1100 L 300 1100 L 300 1120" fill="none" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><text x="308" y="1096" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">Valid</text>
+<path d="M 550 1080 L 550 1100 L 800 1100 L 800 1120" fill="none" stroke-width="2" stroke="#86efac" marker-end="url(#arrow)"/><text x="808" y="1096" fill="#86efac" font-size="11" font-family="Segoe UI, Arial, sans-serif">Invalid</text>
+<g>
+      <rect x="400" y="58" width="300" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="95" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Choose sign-in method</text>
+    </g>
+<g>
+      <polygon points="550,148 690,187 550,226 410,187" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="2"/>
+      <text x="550" y="191" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Which method?</text>
+    </g>
+<g>
+      <rect x="40" y="290" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="318" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">POST /api/auth/login</text>
+<text x="190" y="336" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">email + password + role</text>
+    </g>
+<g>
+      <rect x="40" y="380" width="300" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="408" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">bcrypt.compare</text>
+<text x="190" y="426" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">User.find by email + role</text>
+    </g>
+<g>
+      <rect x="40" y="464" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="492" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Create 6-digit OTP</text>
+<text x="190" y="510" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">SHA-256 hash, 10 minutes</text>
+    </g>
+<g>
+      <rect x="40" y="554" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="190" y="582" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">POST /api/auth/verify-otp</text>
+<text x="190" y="600" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">OTP then JWT</text>
+    </g>
+<g>
+      <rect x="400" y="290" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="318" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">GoogleSignin.signIn</text>
+<text x="550" y="336" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Native Android SDK</text>
+    </g>
+<g>
+      <rect x="400" y="380" width="300" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="417" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Google ID token</text>
+    </g>
+<g>
+      <rect x="400" y="464" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="504" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">POST /api/auth/google</text>
+    </g>
+<g>
+      <rect x="400" y="554" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="582" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">verifyIdToken</text>
+<text x="550" y="600" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">upsertGoogleUser</text>
+    </g>
+<g>
+      <rect x="760" y="290" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="910" y="318" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">POST /api/auth/google/start</text>
+<text x="910" y="336" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">PKCE ticket</text>
+    </g>
+<g>
+      <rect x="760" y="380" width="300" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="910" y="417" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Google authorization page</text>
+    </g>
+<g>
+      <rect x="760" y="464" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="910" y="492" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">GET /google/callback</text>
+<text x="910" y="510" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Exchange auth code</text>
+    </g>
+<g>
+      <rect x="760" y="554" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="910" y="582" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Poll /google/ticket/:id</text>
+<text x="910" y="600" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Website receives JWT</text>
+    </g>
+<g>
+      <rect x="400" y="710" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="738" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">JWT created</text>
+<text x="550" y="756" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">payload: { id, role }</text>
+    </g>
+<g>
+      <rect x="400" y="810" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="838" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Store token on the client</text>
+<text x="550" y="856" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">AsyncStorage or localStorage</text>
+    </g>
+<g>
+      <rect x="400" y="910" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="938" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Protected request</text>
+<text x="550" y="956" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">Authorization: Bearer JWT</text>
+    </g>
+<g>
+      <rect x="400" y="1010" width="300" height="70" rx="35" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="550" y="1038" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">authenticate middleware</text>
+<text x="550" y="1056" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">jwt.verify + User.findById</text>
+    </g>
+<g>
+      <rect x="160" y="1120" width="280" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="300" y="1157" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Request allowed</text>
+    </g>
+<g>
+      <rect x="660" y="1120" width="280" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="800" y="1148" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">401 / 403 denied</text>
+<text x="800" y="1166" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">invalid, suspended, or wrong role</text>
+    </g>
+</svg>

@@ -1,6 +1,10 @@
 const dns = require('dns');
 const nodemailer = require('nodemailer');
 
+// Sends the 6-digit OTP. Called from authController.issueOtp (login / register / reset).
+// Order: OTP_DEV_MODE (log only) → BREVO_API_KEY → RESEND_API_KEY → Gmail SMTP.
+// Render free blocks Gmail :587; use Brevo or Resend HTTPS there.
+
 // Paid Render / local: Node 17+ prefers IPv6; force IPv4 for smtp.gmail.com.
 if (typeof dns.setDefaultResultOrder === 'function') {
   dns.setDefaultResultOrder('ipv4first');
@@ -8,6 +12,7 @@ if (typeof dns.setDefaultResultOrder === 'function') {
 
 let cachedTransporter = null;
 
+// Read mail env once: Gmail user/app password, or Brevo/Resend API keys.
 const getMailConfig = () => {
   const user = (process.env.GMAIL_USER || process.env.EMAIL_USER || '').trim();
   const pass = (process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_APP_PASSWORD || '')
@@ -18,10 +23,12 @@ const getMailConfig = () => {
   return { user, pass, brevoKey, resendKey };
 };
 
+// True when OTP_DEV_MODE=true — print the code in the server log, do not send email.
 const isOtpDevMode = () =>
   String(process.env.OTP_DEV_MODE || '').toLowerCase() === 'true';
 
-/** HTTPS APIs work on Render free. SMTP (Gmail :587) is blocked on free web services. */
+// Which sender to use: 'dev' | 'brevo' | 'resend' | 'smtp' | 'none'.
+// HTTPS (Brevo/Resend) works on Render free. SMTP (Gmail :587) is blocked on free web services.
 const getMailTransport = () => {
   if (isOtpDevMode()) return 'dev';
   const { user, pass, brevoKey, resendKey } = getMailConfig();
@@ -31,6 +38,7 @@ const getMailTransport = () => {
   return 'none';
 };
 
+// Throw EMAIL_NOT_CONFIGURED before we save an OTP that the user will never receive.
 const assertMailReady = () => {
   if (isOtpDevMode()) {
     return;
@@ -44,6 +52,7 @@ const assertMailReady = () => {
   }
 };
 
+// One reused Nodemailer connection to smtp.gmail.com:587 (local / paid Render only).
 const createTransport = () => {
   if (cachedTransporter) {
     return cachedTransporter;
@@ -78,6 +87,7 @@ const createTransport = () => {
   return cachedTransporter;
 };
 
+// English phrase in the email: sign up / reset your password / sign in.
 const purposeAction = (purpose) => {
   if (purpose === 'register') return 'sign up';
   if (purpose === 'reset') return 'reset your password';
@@ -85,15 +95,16 @@ const purposeAction = (purpose) => {
 };
 
 const DEFAULT_OTP_ORIGINS = [
-  'https://bashper-khidmatuna.onrender.com',
-  'https://bashper-khidmatuna-provider.onrender.com',
-  'https://bashper-khidmatuna-1.onrender.com',
+  'https://bashperkhidmatuna-api.onrender.com',
+  'https://bashperkhidmatuna-provider.onrender.com',
+  'https://bashperkhidmatuna-admin.onrender.com',
   'http://localhost:5175',
   'http://localhost:5176',
   'http://localhost:4175',
   'http://localhost:4176',
 ];
 
+// Hostnames we hide in the email so some phones can suggest autofill of the 6-digit code.
 const otpAutofillHosts = () => {
   const origins = [
     ...String(process.env.CLIENT_URL || '')
@@ -118,11 +129,13 @@ const otpAutofillHosts = () => {
   return hosts;
 };
 
+// Lines like "@localhost:5175 #482917" (hidden in HTML, visible in plain text).
 const originBoundOtpLines = (code) =>
   otpAutofillHosts()
     .map((host) => `@${host} #${code}`)
     .join('\n');
 
+// Subject + text + HTML for the OTP message. Code expires in 10 minutes (same as EmailOtp TTL).
 const buildMailContent = ({ code, purpose }) => {
   const action = purposeAction(purpose);
   const subject =
@@ -151,12 +164,14 @@ const buildMailContent = ({ code, purpose }) => {
   return { subject, text, html };
 };
 
+// Turn a failed Brevo/Resend HTTP status into EMAIL_AUTH_FAILED or EMAIL_HTTP_FAILED for the UI.
 const throwHttpMailError = (provider, status, bodyText) => {
   const error = new Error(`${provider} email failed (${status}): ${String(bodyText || '').slice(0, 240)}`);
   error.code = status === 401 || status === 403 ? 'EMAIL_AUTH_FAILED' : 'EMAIL_HTTP_FAILED';
   throw error;
 };
 
+// Send via Brevo HTTPS API — preferred on Render free (SMTP is blocked).
 const sendViaBrevo = async ({ to, subject, text, html }) => {
   const { user, brevoKey } = getMailConfig();
   const sender = (process.env.MAIL_FROM || user || '').trim();
@@ -187,6 +202,7 @@ const sendViaBrevo = async ({ to, subject, text, html }) => {
   }
 };
 
+// Send via Resend HTTPS API (same idea as Brevo: works when SMTP cannot).
 const sendViaResend = async ({ to, subject, text, html }) => {
   const { user, resendKey } = getMailConfig();
   const sender = (process.env.MAIL_FROM || user || '').trim();
@@ -216,6 +232,7 @@ const sendViaResend = async ({ to, subject, text, html }) => {
   }
 };
 
+// Send via Gmail SMTP. Use locally or on a paid Render instance, not free web services.
 const sendViaSmtp = async ({ to, subject, text, html }) => {
   const { user } = getMailConfig();
   const transporter = createTransport();
@@ -228,6 +245,7 @@ const sendViaSmtp = async ({ to, subject, text, html }) => {
   });
 };
 
+// Wait until the email is sent (or log the code in dev). Production login uses this so "code sent" is true.
 const sendOtpEmail = async ({ to, code, purpose }) => {
   if (isOtpDevMode()) {
     console.log('────────────────────────────────────────');
@@ -262,7 +280,7 @@ const sendOtpEmail = async ({ to, code, purpose }) => {
   throw error;
 };
 
-/** Queue email in the background so API responses stay fast. */
+// Local/dev: fire-and-forget so the login HTTP response is not waiting on Gmail.
 const sendOtpEmailBackground = (payload) => {
   Promise.resolve()
     .then(() => sendOtpEmail(payload))

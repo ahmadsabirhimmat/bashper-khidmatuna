@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="832" viewBox="0 0 760 832">
+  <rect width="100%" height="100%" fill="#000000"/>
+  <text x="380" y="32" text-anchor="middle" fill="#ecfdf5" font-size="18" font-weight="700" font-family="Segoe UI, Arial, sans-serif">M — Offline / poor internet</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#86efac"/>
+    </marker>
+  </defs>
+  <line x1="380" y1="120" x2="380" y2="132" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="196" x2="380" y2="208" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="272" x2="380" y2="284" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="348" x2="380" y2="360" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="424" x2="380" y2="436" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="500" x2="380" y2="512" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="576" x2="380" y2="588" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="652" x2="380" y2="664" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="380" y1="728" x2="380" y2="740" stroke="#86efac" stroke-width="2" marker-end="url(#arrow)"/>
+<g>
+      <rect x="30" y="56" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="82" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Citizen with no network</text>
+<text x="380" y="100" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">or timeout 45s auth / 60s directory</text>
+    </g>
+<g>
+      <rect x="30" y="132" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="158" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">AppProvider boot</text>
+<text x="380" y="176" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">hydrate in AppContext.tsx</text>
+    </g>
+<g>
+      <rect x="30" y="208" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="234" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">No live API required for 119/102</text>
+<text x="380" y="252" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">seedCriticalDirectory</text>
+    </g>
+<g>
+      <rect x="30" y="284" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="310" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">AsyncStorage</text>
+<text x="380" y="328" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">bashper.critical-contacts-v2 + contacts-cache</text>
+    </g>
+<g>
+      <rect x="30" y="360" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="386" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Route / controller / MongoDB</text>
+<text x="380" y="404" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">skipped while offline</text>
+    </g>
+<g>
+      <rect x="30" y="436" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="462" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">loadContacts catch</text>
+<text x="380" y="480" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">isOffline true  |  cached category list</text>
+    </g>
+<g>
+      <rect x="30" y="512" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="538" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">performSearch catch</text>
+<text x="380" y="556" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">filterContactsByQuery on cache</text>
+    </g>
+<g>
+      <rect x="30" y="588" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="614" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">callContact</text>
+<text x="380" y="632" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">tel: still opens  |  POST /api/calls may fail</text>
+    </g>
+<g>
+      <rect x="30" y="664" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="690" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Favorites</text>
+<text x="380" y="708" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">local bashper.favorites.{userId}  |  no API</text>
+    </g>
+<g>
+      <rect x="30" y="740" width="700" height="64" rx="32" fill="#0b3d1c" stroke="#0b3d1c" stroke-width="1"/>
+      <text x="380" y="766" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">UI</text>
+<text x="380" y="784" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="12">SOS tiles + offline badge  |  DirectoryAuthGate if no token</text>
+    </g>
+</svg>
