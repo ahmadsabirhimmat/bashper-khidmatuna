@@ -187,7 +187,7 @@ export const Home = () => {
                 <p className="text-xs uppercase tracking-[0.4em] text-white/70 sm:text-sm">
                     {translate("Emergency Directory", "د بیړنۍ اړیکو لست")}
                 </p>
-                <h1 className="mt-4 text-2xl font-semibold leading-tight sm:text-4xl md:text-5xl text-red-500">
+                <h1 className="mt-4 text-2xl font-semibold leading-tight sm:text-4xl md:text-5xl text-white">
                     {translate("All service providers, one command center.", "ټول خدماتي برابرونکي، یو واحد قوماندې مرکز.")}
                 </h1>
                 <p className="mt-4 max-w-3xl text-sm text-white/80 sm:text-base">
