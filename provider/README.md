@@ -1,16 +1,59 @@
-# React + Vite
+# Provider website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website where a service provider (hospital, clinic, pharmacy, police
+station, NGO, rescue team) submits and keeps its directory listing current.
 
-Currently, two official plugins are available:
+Part of the [Bashper Khidmatuna](../README.md) project. Read the root README for
+the full setup, architecture, and API reference.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it does
 
-## React Compiler
+- Sign up, sign in, email verification, and password reset.
+- Google sign-in.
+- List the provider's own listings with their status (pending, approved,
+  rejected).
+- Create, edit, and delete a listing, with an optional photo (images only,
+  5 MB).
+- Profile page.
+- About, contact, privacy, and terms pages.
+- Static pages for Google Play: `/privacy`, `/terms`, `/delete-account`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A new listing is always saved as **pending**. It appears in the citizen app
+only after an administrator approves it. A provider cannot approve anything and
+cannot open another provider's listing.
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, Vite 7, React Router 7, Tailwind CSS 4 with `@tailwindcss/vite`,
+ESLint 9.
+
+## Run it
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open <http://localhost:5176>. The API must run on port 4000.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server on port 5176 |
+| `npm run build` | Production build into `dist/`, then copy the static legal pages |
+| `npm run preview` | Serve the build locally on port 4176 |
+| `npm run lint` | ESLint |
+
+This site has no dev proxy. It calls `VITE_API_URL` directly.
+
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | API origin. Defaults to `http://localhost:4000` in dev |
+| `VITE_DEV_SERVER_PORT` | Dev port, default 5176 |
+| `VITE_PREVIEW_PORT` | Preview port, default 4176 |
+
+The session token is kept in `localStorage` under the `ec_auth_*` keys.
+
+Deployment: a static Render service, defined in `../render.yaml`.

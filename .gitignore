@@ -42,5 +42,6 @@ __pycache__/
 # Netlify / Render local
 .netlify/
 .cursor/
+.freebuff/
 
 
