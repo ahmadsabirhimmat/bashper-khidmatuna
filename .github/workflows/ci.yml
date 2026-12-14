@@ -1,0 +1,184 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The workflow only reads the repository.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Static syntax check
+        run: npm run check
+
+      - name: Run tests
+        # The tests start the Express app on a free port. They need no MongoDB,
+        # no network, and no secrets.
+        run: npm test
+
+  admin:
+    name: Admin build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+  provider:
+    name: Provider build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: provider
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: provider/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+  mobile:
+    name: Mobile validation and bundle
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobileProject
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: mobileProject/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate the Expo configuration
+        run: npx expo config --type public --json > /dev/null
+
+      - name: Export the web bundle
+        # `expo export` runs the real Metro bundler, so a broken import or a missing
+        # asset fails here. No API URL and no secrets are needed.
+        run: npx expo export --platform web --output-dir dist
+
+  advisory:
+    name: Advisory checks (not blocking)
+    runs-on: ubuntu-latest
+    # These checks report existing debt in the codebase. They are visible in the run
+    # summary but do not turn the build red while the debt is being paid down.
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install admin dependencies
+        run: npm ci --prefix admin --no-audit --no-fund
+
+      - name: Admin lint
+        continue-on-error: true
+        working-directory: admin
+        run: npm run lint
+
+      - name: Install provider dependencies
+        run: npm ci --prefix provider --no-audit --no-fund
+
+      - name: Provider lint
+        continue-on-error: true
+        working-directory: provider
+        run: npm run lint
+
+      - name: Install mobile dependencies
+        run: npm ci --prefix mobileProject --no-audit --no-fund
+
+      - name: Mobile TypeScript check
+        continue-on-error: true
+        working-directory: mobileProject
+        run: npx tsc --noEmit
+
+      - name: Mobile lint
+        continue-on-error: true
+        working-directory: mobileProject
+        run: npm run lint
+
+      - name: Install backend dependencies
+        run: npm ci --prefix backend --no-audit --no-fund
+
+      - name: Dependency audit (backend, production only)
+        continue-on-error: true
+        run: npm audit --prefix backend --omit=dev
+
+      - name: Dependency audit (admin)
+        continue-on-error: true
+        run: npm audit --prefix admin
+
+      - name: Dependency audit (provider)
+        continue-on-error: true
+        run: npm audit --prefix provider
+
+      - name: Dependency audit (mobile)
+        continue-on-error: true
+        run: npm audit --prefix mobileProject

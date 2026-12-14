@@ -23,6 +23,7 @@ Three user roles, one API, one database.
 - [Repository structure](#repository-structure)
 - [Screenshots](#screenshots)
 - [Installation and setup](#installation-and-setup)
+- [Testing and CI](#testing-and-ci)
 - [Environment variables](#environment-variables)
 - [API documentation](#api-documentation)
 - [Security](#security)
@@ -536,8 +537,8 @@ npm start        # then press "a" for Android, or scan the QR code
 | `npm start` | `backend` | Run the API |
 | `npm run dev` | `backend` | Run the API with nodemon |
 
-There are **no automated tests** in this repository. `npm test` in `backend/`
-is the default placeholder script and exits with an error.
+The backend has automated tests. See [Testing and CI](#testing-and-ci) for the
+test commands and for the checks that currently report problems.
 
 ### Common setup problems
 
@@ -550,6 +551,89 @@ is the default placeholder script and exits with an error.
 | The phone cannot reach the API | Use the computer's LAN address in `EXPO_PUBLIC_API_URL`, not `localhost` |
 | Photo upload returns 400 | The file is not an image, or it is larger than 5 MB |
 | A new listing is not in the app | It is `pending`. Approve it in the admin dashboard |
+
+## Testing and CI
+
+### Backend tests
+
+The backend uses the test runner built into Node.js (`node:test`). No test
+framework is installed, so there is nothing extra to download.
+
+```bash
+cd backend
+npm test          # run every test once
+npm run test:watch # re-run on file change
+npm run check     # parse every backend .js file with node --check
+```
+
+The tests start the real Express app from `backend/app.js` on a free random
+port and call it over HTTP. They need **no MongoDB**, no network, and no
+secrets, so they run the same on your computer and in CI.
+
+What is covered:
+
+| Test file | Checks |
+| --- | --- |
+| `tests/health.test.js` | `/health` status, mail transport values, `no-store` header, no secret in the response, `OTP_DEV_MODE` switching, `/` API index, JSON 404 |
+| `tests/csrf.test.js` | Token shape and 2-hour lifetime, two tokens differ, a write without a token is rejected, a forged token is rejected, a valid token reaches validation |
+| `tests/auth-validation.test.js` | Bad email, short password, bad Afghan phone number, `admin` role refused at signup, missing password, 5-digit and non-numeric OTP, unknown OTP purpose, short reset password |
+| `tests/auth-middleware.test.js` | 401 on eight protected routes without a token, malformed token, token signed with the wrong secret, non-Bearer scheme |
+| `tests/rate-limit.test.js` | The CSRF token limiter answers 429 after 80 requests |
+| `tests/data.test.js` | 8 service types and 17 districts are unique, every type has a category, every category has English, Pashto, and Dari text, 119 and 102 exist |
+| `tests/models.test.js` | Photo bytes never serialise, a new listing is `pending`, the status and role enums, the email + role unique index, password required only without Google, OTP TTL index |
+
+The tests cannot cover a full sign-in. That flow needs MongoDB and a mail
+provider, and the repository has no database fixture yet.
+
+### Frontend and mobile checks
+
+```bash
+cd admin    && npm run build && npm run lint
+cd provider && npm run build && npm run lint
+cd mobileProject && npx expo config --type public
+cd mobileProject && npx expo export --platform web   # real Metro bundle
+cd mobileProject && npx tsc --noEmit                 # reports known errors, see below
+cd mobileProject && npm run lint                     # reports known errors, see below
+```
+
+`expo config` validates `app.json`. `expo export` runs the real bundler, so a
+broken import or a missing asset fails the build.
+
+Known debt, reported but not blocking:
+
+- `npx tsc --noEmit` in `mobileProject` reports 7 type errors. Two come from the
+  OTP state type, two from an `onPress` handler that receives an event where a
+  code string is expected, and one from a `translucent` prop that
+  `expo-status-bar` no longer declares.
+- `npm run lint` in `mobileProject` reports 18 errors, mostly the React
+  Compiler rules `react-hooks/set-state-in-effect` and `react-hooks/refs`.
+- `npm run lint` in `admin` reports 9 errors, and in `provider` 13 errors. Most
+  are `react-refresh/only-export-components`, `react-hooks/set-state-in-effect`,
+  and `process is not defined` in the Vite config files.
+
+These are real issues. Fixing them changes component code, so they are on the
+list below instead of in this change.
+
+### CI workflow
+
+`.github/workflows/ci.yml` runs on every push to `main` and on every pull
+request. It uses Node.js 20 and needs no repository secrets.
+
+| Job | Blocking | What it does |
+| --- | --- | --- |
+| `Backend tests` | Yes | `npm ci`, syntax check, `npm test` |
+| `Admin build` | Yes | `npm ci`, `npm run build` |
+| `Provider build` | Yes | `npm ci`, `npm run build` |
+| `Mobile validation and bundle` | Yes | `npm ci`, `expo config`, `expo export --platform web` |
+| `Advisory checks (not blocking)` | No | Lint in all three apps, `tsc` in the mobile app, `npm audit` in all four packages |
+
+The advisory job keeps real problems visible without turning every pull request
+red while the debt above is paid down. To make lint blocking, fix the reported
+rules and move the step out of the `advisory` job.
+
+CI requirements: Node.js 20, an `npm` lockfile in each package, and no database
+service. If you add a test that needs MongoDB, add a service container to the
+`backend` job first.
 
 ## Environment variables
 
@@ -875,7 +959,9 @@ What is true today:
 
 What is not there yet:
 
-- No automated tests and no CI workflow.
+- Lint and type checks report known errors in all three apps (see
+  [Testing and CI](#testing-and-ci)). The CI build and the backend tests pass.
+- No end-to-end test. Sign-in needs MongoDB and a mail provider.
 - The directory data itself is not covered by the code license. Listing data
   belongs to the providers and the project.
 - No screenshots for the web apps.
