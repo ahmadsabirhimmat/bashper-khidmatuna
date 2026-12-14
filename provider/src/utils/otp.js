@@ -33,7 +33,11 @@ export const OTP_FIELD_PROPS = {
 export const useWebOtpAutofill = (onCode, enabled = true) => {
   // onCodeRef always points at the latest onCode so the effect does not restart on every render.
   const onCodeRef = useRef(onCode);
-  onCodeRef.current = onCode;
+
+  // Sync the ref after render, so the listener always calls the current callback.
+  useEffect(() => {
+    onCodeRef.current = onCode;
+  }, [onCode]);
 
   useEffect(() => {
     // Skip when the page turned the hook off, or when this browser has no Web OTP support.

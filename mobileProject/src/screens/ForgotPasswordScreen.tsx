@@ -174,6 +174,20 @@ const ForgotPasswordScreen = () => {
     }
   };
 
+  // Runs the action for the current wizard step. It takes no event argument, so a
+  // press event can never be read as a verification code.
+  const handlePrimaryAction = () => {
+    if (step === "email") {
+      void handleSendCode();
+      return;
+    }
+    if (step === "otp") {
+      void handleVerifyCode();
+      return;
+    }
+    void handleResetPassword();
+  };
+
   // Screen title for the current forgot-password wizard step.
   const title =
     step === "email" ? t("forgotTitle") : step === "otp" ? t("forgotOtpTitle") : t("forgotNewPasswordTitle");
@@ -240,9 +254,7 @@ const ForgotPasswordScreen = () => {
 
       <Pressable
         style={[styles.primaryBtn, { backgroundColor: colors.primary, opacity: loading ? 0.7 : 1 }]}
-        onPress={
-          step === "email" ? handleSendCode : step === "otp" ? handleVerifyCode : handleResetPassword
-        }
+        onPress={handlePrimaryAction}
         disabled={loading}
       >
         {loading ? (

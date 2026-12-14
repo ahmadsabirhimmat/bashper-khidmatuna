@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { resolveImageUrl } from '../../api/http.js';
+import { afterPaint } from '../../utils/afterPaint.js';
 
 // Thumbnail for a provider photo; resolves the API URL, shows a placeholder on miss/error, and opens full size in a new tab.
 const ProviderImage = ({ src, alt, className = 'provider-image', emptyLabel = '' }) => {
@@ -8,9 +9,8 @@ const ProviderImage = ({ src, alt, className = 'provider-image', emptyLabel = ''
   // True after the img fails to load so we can fall back to the empty placeholder.
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
-    setFailed(false);
-  }, [resolved]);
+  // Clears the failure flag when a new source arrives, after the current task.
+  useEffect(() => afterPaint(() => setFailed(false)), [resolved]);
 
   if (!resolved || failed) {
     return (

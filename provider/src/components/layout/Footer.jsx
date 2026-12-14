@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { fetchSiteContact } from "../../api/site";
-import { useAuth } from "../../context/AuthContext";
-import { useLanguage } from "../../context/LanguageContext";
+import { useAuth } from "../../context/useAuth";
+import { useLanguage } from "../../context/useLanguage";
 import { DeveloperContact } from "../DeveloperContact";
 import { BenawaLogo } from "../BenawaLogo";
 

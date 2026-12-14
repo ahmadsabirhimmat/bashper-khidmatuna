@@ -1,14 +1,12 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
+import { AuthContext } from "./useAuth";
 import {
   clearAuthSession,
   getAuthToken,
   getStoredUser,
   saveAuthSession,
 } from "../utils/authStorage";
-
-// AuthContext shares the signed-in user with every page. undefined means a component forgot the provider.
-const AuthContext = createContext(undefined);
 
 // readInitialSession loads the token and user saved in the browser so a refresh stays logged in.
 // It returns { token, user } only when both exist. Otherwise the visitor starts signed out.
@@ -71,14 +69,4 @@ export const AuthProvider = ({ children }) => {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
-
-// useAuth reads the session. It throws if it is used outside AuthProvider.
-export const useAuth = () => {
-  // context is the value from the nearest AuthProvider, or undefined when there is none.
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
-  return context;
 };

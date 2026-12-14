@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
 
 // Builds an empty English / Pashto / Dari string map for localized CMS fields.
 const emptyLocalized = () => ({ en: '', ps: '', dr: '' });

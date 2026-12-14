@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { deleteAccount, fetchCurrentUser } from "../api/auth";
 import { ThemeToggle } from "../components/ThemeToggle";
-import { useAuth } from "../context/AuthContext";
-import { useLanguage } from "../context/LanguageContext";
+import { useAuth } from "../context/useAuth";
+import { useLanguage } from "../context/useLanguage";
 
 const formatDate = (value) => {
     if (!value) return "—";

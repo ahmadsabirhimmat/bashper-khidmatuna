@@ -18,6 +18,7 @@ import {
   type TranslationKey,
 } from "@/src/utils/constants";
 import {
+    copyPhoneNumber,
     filterContactsByDistrict,
     filterContactsByQuery,
     mergeCriticalIntoDirectory,
@@ -37,9 +38,9 @@ import { LANGUAGE_CYCLE } from "@/src/utils/types";
 import { getColors, type AppColors, type ThemeMode } from "@/src/theme/colors";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
-import { copyPhoneNumber } from "@/src/utils/helpers";
 import { ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Alert } from "react-native";
+import { afterPaint } from "@/src/utils/afterPaint";
 
 // Shape of the global app context exposed to screens: language, theme, directory data, auth, and actions.
 interface AppContextValue {
@@ -148,7 +149,11 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   // User-chosen district filter applied to directory lists.
   const [selectedDistrict, setSelectedDistrictState] = useState<string | null>(null);
   // Email OTP challenge waiting to be verified after login or signup.
-  const [pendingOtp, setPendingOtp] = useState<{ email: string; purpose: OtpPurpose } | null>(null);
+  const [pendingOtp, setPendingOtp] = useState<{
+    email: string;
+    purpose: OtpPurpose;
+    role?: "beneficiary" | "provider";
+  } | null>(null);
   // True after initial storage hydration finishes so the UI can render.
   const [isReady, setIsReady] = useState(false);
   // Critical emergency lines kept available even when offline.
@@ -861,9 +866,8 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   // Refetch categories whenever the refresh callback identity changes (for example after login).
-  useEffect(() => {
-    void refreshCategories();
-  }, [refreshCategories]);
+  // The call is deferred so the effect body starts no synchronous state update.
+  useEffect(() => afterPaint(() => { void refreshCategories(); }), [refreshCategories]);
 
   // Deletes the account on the server then logs the user out locally.
   const deleteAccount = useCallback(async () => {

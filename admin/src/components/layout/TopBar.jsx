@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useAuth } from '../../context/useAuth.js';
+import { useLanguage } from '../../context/useLanguage.js';
 import ThemeToggle from '../common/ThemeToggle.jsx';
 
 // Formats the current date and time for the top bar using a locale that matches the UI language.

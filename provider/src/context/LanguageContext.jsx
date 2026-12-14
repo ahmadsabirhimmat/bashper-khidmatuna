@@ -1,7 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-
-// LanguageContext shares the current language and the translate function with every page.
-const LanguageContext = createContext(undefined);
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { LanguageContext } from "./useLanguage";
 
 // LANGUAGE_CYCLE is the order of the language button: English, then Pashto, then Dari, then back to English.
 const LANGUAGE_CYCLE = ["en", "ps", "dr"];
@@ -52,14 +50,4 @@ export const LanguageProvider = ({ children }) => {
     );
 
     return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-};
-
-// useLanguage reads the language and translate. It throws if it is used outside LanguageProvider.
-export const useLanguage = () => {
-    // context is the value from the nearest LanguageProvider, or undefined when there is none.
-    const context = useContext(LanguageContext);
-    if (!context) {
-        throw new Error("useLanguage must be used within LanguageProvider");
-    }
-    return context;
 };

@@ -23,7 +23,11 @@ export const OTP_FIELD_PROPS = {
 export const useWebOtpAutofill = (onCode, enabled = true) => {
   // Latest onCode callback kept in a ref so the credentials listener stays stable.
   const onCodeRef = useRef(onCode);
-  onCodeRef.current = onCode;
+
+  // Sync the ref after render, so the listener always calls the current callback.
+  useEffect(() => {
+    onCodeRef.current = onCode;
+  }, [onCode]);
 
   // Requests an SMS OTP credential when supported and enabled, then aborts on cleanup.
   useEffect(() => {

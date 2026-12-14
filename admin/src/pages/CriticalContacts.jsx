@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import EmptyState from '../components/common/EmptyState.jsx';
 import {
   createCriticalContact,
@@ -6,7 +6,7 @@ import {
   fetchCriticalContacts,
   updateCriticalContact,
 } from '../api/criticalContacts.js';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
 import { useDesktopTable } from '../hooks/useDesktopTable.js';
 
 // Category options for critical hotline contacts (police, ambulance, etc.).
@@ -66,15 +66,25 @@ const CriticalContactsPage = () => {
   // Success message after a contact is added or updated.
   const [success, setSuccess] = useState('');
 
+  // Latest translator, kept in a ref so a language change does not restart the fetch.
+  const translateRef = useRef(t);
+
+  useEffect(() => {
+    translateRef.current = t;
+  }, [t]);
+
   // Fetches the critical contacts list, optionally abortable via signal.
-  const loadContacts = (signal) =>
-    fetchCriticalContacts({ signal })
-      .then(setContacts)
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          setError(err.message || t('loadCriticalError'));
-        }
-      });
+  const loadContacts = useCallback(
+    (signal) =>
+      fetchCriticalContacts({ signal })
+        .then(setContacts)
+        .catch((err) => {
+          if (err.name !== 'AbortError') {
+            setError(err.message || translateRef.current('loadCriticalError'));
+          }
+        }),
+    []
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -86,7 +96,7 @@ const CriticalContactsPage = () => {
       }
     });
     return () => controller.abort();
-  }, []);
+  }, [loadContacts]);
 
   // Syncs a form input or checkbox change into local form state.
   const handleChange = (event) => {

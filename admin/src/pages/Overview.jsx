@@ -4,7 +4,8 @@ import EmptyState from '../components/common/EmptyState.jsx';
 import ProviderImage from '../components/common/ProviderImage.jsx';
 import { fetchCriticalContacts } from '../api/criticalContacts.js';
 import { fetchProviders } from '../api/providers.js';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
+import { afterPaint } from '../utils/afterPaint.js';
 
 // Normalizes provider or critical-contact API payloads into a plain array.
 const asList = (payload) => {
@@ -34,8 +35,11 @@ const OverviewPage = () => {
 
     useEffect(() => {
         const controller = new AbortController();
-        setIsLoading(true);
-        setError(null);
+        // Flags are set one task later, so the effect body starts no state update.
+        const cancel = afterPaint(() => {
+            setIsLoading(true);
+            setError(null);
+        });
 
         Promise.all([
             fetchProviders({}, { signal: controller.signal }),
@@ -56,7 +60,10 @@ const OverviewPage = () => {
                 }
             });
 
-        return () => controller.abort();
+        return () => {
+            cancel();
+            controller.abort();
+        };
     }, [t]);
 
     // Formats a provider updatedAt timestamp for the activity timeline.

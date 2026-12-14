@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -16,6 +16,7 @@ import { rewriteLegalCopy } from "@/src/utils/constants";
 import type { LocalizedCopy } from "@/src/utils/types";
 import { cardShadow } from "@/src/theme/tokens";
 import { useSafeLayout } from "@/src/theme/safeLayout";
+import { afterPaint } from "@/src/utils/afterPaint";
 
 // Normalizes optional localized legal copy through rewriteLegalCopy for each language.
 const asCopy = (value?: Partial<LocalizedCopy>): LocalizedCopy | undefined => {
@@ -74,8 +75,15 @@ const PrivacyScreen = ({ kind = "privacy" }: { kind?: LegalKind }) => {
   // Error message when the legal document fails to load.
   const [error, setError] = useState("");
 
+  // Latest translator, kept in a ref so a language change does not restart the fetch.
+  const translateRef = useRef(t);
+
+  useEffect(() => {
+    translateRef.current = t;
+  }, [t]);
+
   // Fetches the privacy or terms document for the current kind.
-  const loadPolicy = async () => {
+  const loadPolicy = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -83,21 +91,20 @@ const PrivacyScreen = ({ kind = "privacy" }: { kind?: LegalKind }) => {
       const data = await keys.fetch();
       setPolicy(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t(keys.error));
+      setError(err instanceof Error ? err.message : translateRef.current(keys.error));
     } finally {
       setLoading(false);
     }
-  };
+  }, [keys]);
 
   // Loads the legal document whenever the privacy/terms kind changes.
-  useEffect(() => {
-    void loadPolicy();
-  }, [kind]);
+  // Deferred so the effect body starts no synchronous state update.
+  useEffect(() => afterPaint(() => { void loadPolicy(); }), [loadPolicy]);
 
   // Pull-to-refresh handler that reloads the legal document.
   const reloadPolicy = useCallback(() => {
     void loadPolicy();
-  }, [kind]);
+  }, [loadPolicy]);
   // Pull-to-refresh state wired to the legal reload callback.
   const { refreshing, onRefresh } = usePullToRefresh(reloadPolicy);
 

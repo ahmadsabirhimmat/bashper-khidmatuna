@@ -1,12 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ThemeContext } from "./useTheme";
 
 // STORAGE_KEY is the localStorage name for light or dark. index.html reads the same key before React loads.
 const STORAGE_KEY = "bk-provider-theme";
 // THEMES is the only two values this app accepts. Anything else is ignored.
 const THEMES = ["light", "dark"];
-
-// ThemeContext shares the appearance with the toggle button. null means a component forgot the provider.
-const ThemeContext = createContext(null);
 
 // readStoredTheme returns the saved theme, or "light" when nothing valid is stored.
 const readStoredTheme = () => {
@@ -75,14 +73,4 @@ export const ThemeProvider = ({ children }) => {
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-};
-
-// useTheme reads the appearance. It throws if it is used outside ThemeProvider.
-export const useTheme = () => {
-  // context is the value from the nearest ThemeProvider, or null when there is none.
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
-  return context;
 };

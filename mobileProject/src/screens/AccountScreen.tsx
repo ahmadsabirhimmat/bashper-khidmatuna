@@ -17,6 +17,7 @@ import { useAppContext } from "@/src/context/AppContext";
 import { floatShadow } from "@/src/theme/tokens";
 import { useSafeLayout } from "@/src/theme/safeLayout";
 import { isValidAfghanPhone } from "@/src/utils/helpers";
+import { afterPaint } from "@/src/utils/afterPaint";
 import type { AppColors } from "@/src/theme/colors";
 
 // Builds two-letter avatar initials from a name or email.
@@ -56,10 +57,15 @@ const AccountScreen = () => {
   }, [isReady, user, router]);
 
   // Resyncs the editable fields whenever the stored user profile changes.
-  useEffect(() => {
-    setEditName(user?.fullName || "");
-    setEditPhone(user?.phoneNumber || "");
-  }, [user?.fullName, user?.phoneNumber]);
+  // Deferred so the effect body starts no synchronous state update.
+  useEffect(
+    () =>
+      afterPaint(() => {
+        setEditName(user?.fullName || "");
+        setEditPhone(user?.phoneNumber || "");
+      }),
+    [user?.fullName, user?.phoneNumber]
+  );
 
   // True when name or phone differs from the saved user profile.
   const dirty = useMemo(() => {

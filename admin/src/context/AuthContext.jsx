@@ -1,11 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { loginUser, verifyOtp, resendOtp } from '../api/auth';
 import { subscribeToAuthReset } from '../api/http';
 import { clearSession, persistSession, readSession } from '../utils/session';
-
-// React context that holds the admin auth session and login helpers.
-const AuthContext = createContext(null);
+import { AuthContext } from './useAuth.js';
 
 // Provides login, OTP, Google completion, and logout state to the admin tree.
 export const AuthProvider = ({ children }) => {
@@ -157,14 +155,4 @@ export const AuthProvider = ({ children }) => {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
-
-// Hook that reads AuthContext and throws if used outside AuthProvider.
-export const useAuth = () => {
-  // Auth context value; must be provided by AuthProvider above.
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
 };

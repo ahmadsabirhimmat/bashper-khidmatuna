@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
 import { forgotPassword, resendOtp, resetPassword, verifyOtp } from "../api/auth";
 import { PasswordInput } from "../components/PasswordInput";
 import { OTP_FIELD_PROPS, digitsOnlyOtp, useWebOtpAutofill } from "../utils/otp";

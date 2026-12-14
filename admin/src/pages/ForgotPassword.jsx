@@ -4,7 +4,7 @@ import { forgotPassword, resendOtp, resetPassword, verifyOtp } from '../api/auth
 import PasswordInput from '../components/common/PasswordInput.jsx';
 import AuthLanguageBar from '../components/auth/AuthLanguageBar.jsx';
 import BenawaLogo from '../components/common/BenawaLogo.jsx';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
 import { OTP_FIELD_PROPS, digitsOnlyOtp, useWebOtpAutofill } from '../utils/otp.js';
 
 // Multi-step flow for admins to reset their password via email OTP.

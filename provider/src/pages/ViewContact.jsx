@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { NavLink, useParams } from "react-router-dom";
 import { getProviderById } from "../api/providers";
 import { resolveImageUrl } from "../api/http";
-import { useLanguage } from "../context/LanguageContext";
-import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/useLanguage";
+import { useAuth } from "../context/useAuth";
 import { districtLabel } from "../data/serviceOptions";
 
 const serviceLabels = {

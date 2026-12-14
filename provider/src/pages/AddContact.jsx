@@ -4,8 +4,8 @@
 
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
-import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/useLanguage";
+import { useAuth } from "../context/useAuth";
 import { createProviderProfile } from "../api/providers";
 import { KANDAHAR_DISTRICTS, SERVICE_TYPES, districtLabel } from "../data/serviceOptions";
 import { buildProviderFormData } from "../utils/providerForm";

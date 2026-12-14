@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
+import { afterPaint } from "../utils/afterPaint";
 import { fetchSiteContact } from "../api/site";
 
 const pickLocalized = (value, language, fallback = "") => {
@@ -16,8 +17,11 @@ export const Contact = () => {
 
     useEffect(() => {
         const controller = new AbortController();
-        setLoading(true);
-        setError("");
+        // Flags are set one task later, so the effect body starts no state update.
+        const cancel = afterPaint(() => {
+            setLoading(true);
+            setError("");
+        });
 
         fetchSiteContact({ signal: controller.signal })
             .then(setContact)
@@ -34,7 +38,10 @@ export const Contact = () => {
             })
             .finally(() => setLoading(false));
 
-        return () => controller.abort();
+        return () => {
+            cancel();
+            controller.abort();
+        };
     }, [translate]);
 
     return (

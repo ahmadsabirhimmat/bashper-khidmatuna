@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
 
 // Simple 404 screen that tells the admin the route is missing and links back to the dashboard.
 const NotFoundPage = () => {

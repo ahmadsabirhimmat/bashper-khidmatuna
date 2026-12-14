@@ -17,6 +17,7 @@ import { cardShadow } from "@/src/theme/tokens";
 import type { AppColors } from "@/src/theme/colors";
 import { pullRefreshControl, usePullToRefresh } from "@/src/components/pullRefresh";
 import { useSafeLayout } from "@/src/theme/safeLayout";
+import { afterPaint } from "@/src/utils/afterPaint";
 
 // Props for the contact detail screen, identified by contact id.
 interface ContactScreenProps {
@@ -114,9 +115,8 @@ const ContactScreen = ({ contactId }: ContactScreenProps) => {
   const { refreshing, onRefresh } = usePullToRefresh(reloadContact);
 
   // Loads contact details whenever the loadContact callback identity changes.
-  useEffect(() => {
-    void loadContact(false);
-  }, [loadContact]);
+  // Deferred so the effect body starts no synchronous state update.
+  useEffect(() => afterPaint(() => { void loadContact(false); }), [loadContact]);
 
   // Shared refresh control props for loading and detail scroll views.
   const refreshControl = pullRefreshControl({

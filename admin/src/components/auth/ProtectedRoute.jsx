@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.jsx';
+import { useAuth } from '../../context/useAuth.js';
 
 // Guards admin-only routes: redirects non-admins to login, otherwise renders children or nested Outlet.
 const ProtectedRoute = ({ children }) => {

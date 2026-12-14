@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -51,20 +51,17 @@ const OtpScreen = () => {
   const lastTried = useRef("");
 
   // Email being verified, prefering pending OTP state over route params.
-  const email = useMemo(() => {
-    if (pendingOtp?.email) {
-      return pendingOtp.email.trim().toLowerCase();
-    }
-    return decodeMaybe(firstParam(params.email)).trim().toLowerCase();
-  }, [pendingOtp?.email, params.email]);
+  const email = pendingOtp?.email
+    ? pendingOtp.email.trim().toLowerCase()
+    : decodeMaybe(firstParam(params.email)).trim().toLowerCase();
 
   // OTP purpose (login or register) from pending state or route params.
-  const purpose = useMemo<OtpPurpose>(() => {
-    if (pendingOtp?.purpose === "register" || pendingOtp?.purpose === "login") {
-      return pendingOtp.purpose;
-    }
-    return firstParam(params.purpose) === "register" ? "register" : "login";
-  }, [pendingOtp?.purpose, params.purpose]);
+  const purpose: OtpPurpose =
+    pendingOtp?.purpose === "register" || pendingOtp?.purpose === "login"
+      ? pendingOtp.purpose
+      : firstParam(params.purpose) === "register"
+        ? "register"
+        : "login";
 
   // Redirects to the profile tab once the user becomes authenticated.
   useEffect(() => {
@@ -170,7 +167,7 @@ const OtpScreen = () => {
 
       <Pressable
         style={[styles.primaryBtn, { backgroundColor: colors.primary, opacity: loading ? 0.7 : 1 }]}
-        onPress={handleVerify}
+        onPress={() => void handleVerify()}
         disabled={loading}
       >
         {loading ? (

@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
-import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/useLanguage";
+import { useAuth } from "../context/useAuth";
 import { registerUser } from "../api/auth";
 import { PasswordInput } from "../components/PasswordInput";
 import { BenawaLogo } from "../components/BenawaLogo";

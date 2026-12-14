@@ -1,4 +1,4 @@
-import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useLanguage } from '../../context/useLanguage.js';
 
 // Placeholder block when a list or table has no rows; falls back to translated default title and description.
 const EmptyState = ({ title, description }) => {

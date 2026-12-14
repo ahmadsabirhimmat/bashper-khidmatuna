@@ -1,13 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DISTRICT_LABELS, messages, SERVICE_LABELS, STATUS_LABELS } from '../i18n/messages.js';
+import { LanguageContext } from './useLanguage.js';
 
 // localStorage key that remembers the admin UI language choice.
 const STORAGE_KEY = 'bk-admin-language';
 // Supported language codes cycled in the language switcher: English, Pashto, Dari.
 const LANGUAGE_CYCLE = ['en', 'ps', 'dr'];
-
-// React context that holds the active language and translation helpers.
-const LanguageContext = createContext(null);
 
 // Replaces {name} placeholders in a message template with values from vars.
 const interpolate = (template = '', vars = {}) =>
@@ -108,14 +106,4 @@ export const LanguageProvider = ({ children }) => {
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-};
-
-// Hook that reads LanguageContext and throws if used outside LanguageProvider.
-export const useLanguage = () => {
-  // Language context value; must be provided by LanguageProvider above.
-  const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
 };

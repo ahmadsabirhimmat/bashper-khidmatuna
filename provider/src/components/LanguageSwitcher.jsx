@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
 
 const options = [
     { code: "en", labels: { en: "English", ps: "انګلیسي", dr: "انگلیسی" } },

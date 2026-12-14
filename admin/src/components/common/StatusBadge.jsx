@@ -1,4 +1,4 @@
-import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useLanguage } from '../../context/useLanguage.js';
 
 // Maps status / priority strings to badge color modifier classes.
 const palette = {

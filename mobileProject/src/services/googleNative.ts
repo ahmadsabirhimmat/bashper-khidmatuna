@@ -19,7 +19,8 @@ let configured = false;
 let googleLib: GoogleSignInLib | null | undefined;
 
 // loadGoogleLib returns the native Google module, or null inside Expo Go.
-const loadGoogleLib = (): GoogleSignInLib | null => {
+// The import is dynamic so a build without the native module never loads it.
+const loadGoogleLib = async (): Promise<GoogleSignInLib | null> => {
   if (isExpoGo) {
     return null;
   }
@@ -28,7 +29,7 @@ const loadGoogleLib = (): GoogleSignInLib | null => {
   }
   try {
     // Loaded only in a custom, preview, or store build. Expo Go has no RNGoogleSignin native module.
-    googleLib = require("@react-native-google-signin/google-signin") as GoogleSignInLib;
+    googleLib = (await import("@react-native-google-signin/google-signin")) as GoogleSignInLib;
   } catch {
     googleLib = null;
   }
@@ -52,7 +53,7 @@ const configureGoogleSignIn = (lib: GoogleSignInLib) => {
 
 // signInWithGoogleNative opens the Google account picker and returns the ID token for the backend.
 export const signInWithGoogleNative = async (): Promise<string> => {
-  const lib = loadGoogleLib();
+  const lib = await loadGoogleLib();
   if (!lib) {
     throw new Error("needs-native-build");
   }

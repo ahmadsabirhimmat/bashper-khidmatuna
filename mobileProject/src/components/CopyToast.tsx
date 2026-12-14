@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from "react";
+import { memo, useEffect, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,9 +10,10 @@ const CopyToast = () => {
   // Safe-area insets so the toast sits above the home indicator and tab bar.
   const insets = useSafeAreaInsets();
   // Animated opacity used to fade the toast in and out.
-  const opacity = useRef(new Animated.Value(0)).current;
+  // Held in state so the same instance survives renders without reading a ref during render.
+  const [opacity] = useState(() => new Animated.Value(0));
   // Animated vertical offset used to slide the toast up when showing.
-  const translateY = useRef(new Animated.Value(12)).current;
+  const [translateY] = useState(() => new Animated.Value(12));
 
   useEffect(() => {
     if (!toastMessage) {

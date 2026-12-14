@@ -1,5 +1,5 @@
-import { useLanguage } from '../../context/LanguageContext.jsx';
-import { useTheme } from '../../context/ThemeContext.jsx';
+import { useLanguage } from '../../context/useLanguage.js';
+import { useTheme } from '../../context/useTheme.js';
 
 // Sun icon for the light-theme option in chip or icon toggles.
 const SunIcon = () => (

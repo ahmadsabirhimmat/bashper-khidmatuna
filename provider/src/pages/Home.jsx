@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
-import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/useLanguage";
+import { useAuth } from "../context/useAuth";
+import { afterPaint } from "../utils/afterPaint";
 import { deleteProviderProfile, fetchMyProviders } from "../api/providers";
 import { resolveImageUrl } from "../api/http";
 
@@ -33,9 +34,8 @@ const ProviderThumb = ({ src, alt }) => {
     const resolved = resolveImageUrl(src);
     const [failed, setFailed] = useState(false);
 
-    useEffect(() => {
-        setFailed(false);
-    }, [resolved]);
+    // Clears the failure flag when a new source arrives, after the current task.
+    useEffect(() => afterPaint(() => setFailed(false)), [resolved]);
 
     if (resolved && !failed) {
         return (

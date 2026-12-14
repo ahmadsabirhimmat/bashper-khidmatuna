@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
+import { afterPaint } from "../utils/afterPaint";
 import { fetchPolicy } from "../api/site";
 
 const pickLocalized = (value, language) => {
@@ -25,8 +26,11 @@ export const Privacy = () => {
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError("");
+    // Flags are set one task later, so the effect body starts no state update.
+    const cancel = afterPaint(() => {
+      setLoading(true);
+      setError("");
+    });
 
     fetchPolicy({ signal: controller.signal })
       .then(setPolicy)
@@ -47,7 +51,10 @@ export const Privacy = () => {
         }
       });
 
-    return () => controller.abort();
+    return () => {
+      cancel();
+      controller.abort();
+    };
   }, [translate]);
 
   const title =

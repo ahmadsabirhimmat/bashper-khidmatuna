@@ -6,7 +6,7 @@ import type { EmergencyContact, LocalizedCopy, ServiceCategory } from "@/src/uti
 interface ApiError {
   message?: string;
   code?: string;
-  errors?: Array<{ msg?: string; message?: string }>;
+  errors?: { msg?: string; message?: string }[];
 }
 
 // SAFE_METHODS never change data, so they do not need a CSRF token.

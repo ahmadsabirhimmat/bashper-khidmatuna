@@ -25,7 +25,8 @@ const RootShell = () => {
   // Whether the in-app branded splash overlay is still covering the navigator.
   const [showSplash, setShowSplash] = useState(true);
   // Timestamp when this shell mounted, used to enforce MIN_SPLASH_MS.
-  const mountedAt = useRef(Date.now());
+  // Filled in by the splash effect so no impure call runs during render.
+  const mountedAt = useRef(0);
   // Current route path so the system UI background can refresh on navigation.
   const pathname = usePathname();
   // Status-bar / chrome fill color for splash vs light/dark theme.
@@ -52,6 +53,10 @@ const RootShell = () => {
       return;
     }
 
+    // First ready state records the mount time that the splash timer counts from.
+    if (!mountedAt.current) {
+      mountedAt.current = Date.now();
+    }
     // Remaining ms until the splash has been visible for at least MIN_SPLASH_MS.
     const remaining = Math.max(0, MIN_SPLASH_MS - (Date.now() - mountedAt.current));
     // Timer that hides the native and in-app splash once the app is ready.
@@ -110,7 +115,7 @@ const RootShell = () => {
 
   return (
     <View style={[styles.root, { backgroundColor: barColor }]}>
-      <StatusBar style={showSplash || themeMode === "dark" ? "light" : "dark"} translucent />
+      <StatusBar style={showSplash || themeMode === "dark" ? "light" : "dark"} />
       <View
         pointerEvents={showSplash ? "none" : "auto"}
         style={[styles.safeArea, { backgroundColor: barColor }, showSplash ? styles.hiddenUnderSplash : null]}

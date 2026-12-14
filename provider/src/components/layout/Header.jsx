@@ -2,8 +2,8 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 import { ThemeToggle } from "../ThemeToggle";
-import { useLanguage } from "../../context/LanguageContext";
-import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/useLanguage";
+import { useAuth } from "../../context/useAuth";
 import { BenawaLogo } from "../BenawaLogo";
 
 const primaryLinks = [

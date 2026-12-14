@@ -1,4 +1,5 @@
-export const DEVELOPER_CONTACT = {
+// Developer details shown in the contact cards. Module-private, so this file exports only components.
+const DEVELOPER_CONTACT = {
   name: "Ahmad Sabir Himmat",
   portfolioUrl: "https://sabirhimmatportfolio.onrender.com",
 };

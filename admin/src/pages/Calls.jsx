@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import EmptyState from '../components/common/EmptyState.jsx';
 import { deleteAllCallEvents, fetchCallEvents } from '../api/calls.js';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
 import { useDesktopTable } from '../hooks/useDesktopTable.js';
 
 // Service-type values used in the call-log filter dropdown.

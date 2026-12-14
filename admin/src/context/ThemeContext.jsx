@@ -1,12 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ThemeContext } from './useTheme.js';
 
 // localStorage key that remembers the admin UI theme choice.
 const STORAGE_KEY = 'bk-admin-theme';
 // Allowed theme identifiers for the admin panel.
 const THEMES = ['dark', 'light'];
-
-// React context that holds the active theme and theme helpers.
-const ThemeContext = createContext(null);
 
 // Reads the saved theme from localStorage, defaulting to dark.
 const readStoredTheme = () => {
@@ -66,14 +64,4 @@ export const ThemeProvider = ({ children }) => {
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-};
-
-// Hook that reads ThemeContext and throws if used outside ThemeProvider.
-export const useTheme = () => {
-  // Theme context value; must be provided by ThemeProvider above.
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
 };

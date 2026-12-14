@@ -1,4 +1,4 @@
-import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useLanguage } from '../../context/useLanguage.js';
 import ThemeToggle from '../common/ThemeToggle.jsx';
 
 // Supported UI languages shown as chips on the login screen (English, Dari, Pashto).

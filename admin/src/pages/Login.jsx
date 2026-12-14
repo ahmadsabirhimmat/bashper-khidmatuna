@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useAuth } from '../context/useAuth.js';
+import { useLanguage } from '../context/useLanguage.js';
 import PasswordInput from '../components/common/PasswordInput.jsx';
 import AuthLanguageBar from '../components/auth/AuthLanguageBar.jsx';
 import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';

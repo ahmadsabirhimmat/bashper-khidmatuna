@@ -56,13 +56,13 @@ type StoreUpdates = {
 };
 
 // Loads the Play update library only in a store or preview build.
-// Expo Go has no ExpoInAppUpdates native module, and requiring it crashes the Profile tab.
-const loadStoreUpdates = (): StoreUpdates | null => {
+// The import is dynamic so Expo Go, which has no ExpoInAppUpdates module, never loads it.
+const loadStoreUpdates = async (): Promise<StoreUpdates | null> => {
   if (isExpoGo) {
     return null;
   }
   try {
-    return require("expo-in-app-updates") as StoreUpdates;
+    return (await import("expo-in-app-updates")) as unknown as StoreUpdates;
   } catch {
     return null;
   }
@@ -114,15 +114,21 @@ const ProfileScreen = () => {
 
   // Ask Play if a newer version is published. Hide the button when the check is unavailable.
   const lookForStoreUpdate = useCallback(() => {
-    const updates = loadStoreUpdates();
-    if (!updates) {
-      setUpdateAvailable(false);
-      return;
-    }
-    void updates
-      .checkForUpdate()
-      .then((result) => setUpdateAvailable(Boolean(result.updateAvailable)))
-      .catch(() => setUpdateAvailable(false));
+    // Async wrapper keeps the focus callback itself synchronous for React Navigation.
+    void (async () => {
+      const updates = await loadStoreUpdates();
+      if (!updates) {
+        setUpdateAvailable(false);
+        return;
+      }
+      try {
+        // Result of the Play update check.
+        const result = await updates.checkForUpdate();
+        setUpdateAvailable(Boolean(result.updateAvailable));
+      } catch {
+        setUpdateAvailable(false);
+      }
+    })();
   }, []);
 
   useFocusEffect(lookForStoreUpdate);
@@ -131,7 +137,7 @@ const ProfileScreen = () => {
   const updateApp = async () => {
     setUpdating(true);
     try {
-      const updates = loadStoreUpdates();
+      const updates = await loadStoreUpdates();
       const started = updates ? await updates.startUpdate(true) : false;
       if (!started) {
         await Linking.openURL(PLAY_STORE_URL);

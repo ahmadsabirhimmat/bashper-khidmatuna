@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
+import { afterPaint } from "../utils/afterPaint";
 import { fetchAboutOverview } from "../api/about";
 import { fetchBenawa } from "../api/site";
 import { SERVICE_TYPES, districtLabel } from "../data/serviceOptions";
@@ -37,8 +38,11 @@ export const About = () => {
 
     useEffect(() => {
         const controller = new AbortController();
-        setLoading(true);
-        setError("");
+        // Flags are set one task later, so the effect body starts no state update.
+        const cancel = afterPaint(() => {
+            setLoading(true);
+            setError("");
+        });
 
         Promise.all([
             fetchAboutOverview({ signal: controller.signal }),
@@ -64,7 +68,10 @@ export const About = () => {
             })
             .finally(() => setLoading(false));
 
-        return () => controller.abort();
+        return () => {
+            cancel();
+            controller.abort();
+        };
     }, [translate]);
 
     const serviceLabel = (type) => {

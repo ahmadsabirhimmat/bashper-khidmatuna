@@ -44,7 +44,7 @@ jobs:
         run: npm test
 
   admin:
-    name: Admin build
+    name: Admin lint and build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -63,11 +63,14 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build
         run: npm run build
 
   provider:
-    name: Provider build
+    name: Provider lint and build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -86,11 +89,14 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build
         run: npm run build
 
   mobile:
-    name: Mobile validation and bundle
+    name: Mobile lint, types, and bundle
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -112,19 +118,31 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Generate the Expo type reference
+        # expo-env.d.ts is written by `expo start` and is gitignored. Create it here so
+        # type checking also sees the Expo and CSS module declarations on a clean checkout.
+        run: |
+          printf '/// <reference types="expo/types" />\n\n// NOTE: This file should not be edited and should be in your git ignore\n' > expo-env.d.ts
+
       - name: Validate the Expo configuration
         run: npx expo config --type public --json > /dev/null
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
 
       - name: Export the web bundle
         # `expo export` runs the real Metro bundler, so a broken import or a missing
         # asset fails here. No API URL and no secrets are needed.
         run: npx expo export --platform web --output-dir dist
 
-  advisory:
-    name: Advisory checks (not blocking)
+  audit:
+    name: Dependency audits (not blocking)
     runs-on: ubuntu-latest
-    # These checks report existing debt in the codebase. They are visible in the run
-    # summary but do not turn the build red while the debt is being paid down.
+    # Transitive advisories are reported but do not turn the build red. The backend
+    # tests, linters, type checks, and builds above are the blocking gates.
     continue-on-error: true
     steps:
       - name: Checkout
@@ -135,50 +153,26 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install admin dependencies
-        run: npm ci --prefix admin --no-audit --no-fund
-
-      - name: Admin lint
-        continue-on-error: true
-        working-directory: admin
-        run: npm run lint
-
-      - name: Install provider dependencies
-        run: npm ci --prefix provider --no-audit --no-fund
-
-      - name: Provider lint
-        continue-on-error: true
-        working-directory: provider
-        run: npm run lint
-
-      - name: Install mobile dependencies
-        run: npm ci --prefix mobileProject --no-audit --no-fund
-
-      - name: Mobile TypeScript check
-        continue-on-error: true
-        working-directory: mobileProject
-        run: npx tsc --noEmit
-
-      - name: Mobile lint
-        continue-on-error: true
-        working-directory: mobileProject
-        run: npm run lint
-
       - name: Install backend dependencies
         run: npm ci --prefix backend --no-audit --no-fund
 
       - name: Dependency audit (backend, production only)
-        continue-on-error: true
         run: npm audit --prefix backend --omit=dev
 
+      - name: Install admin dependencies
+        run: npm ci --prefix admin --no-audit --no-fund
+
       - name: Dependency audit (admin)
-        continue-on-error: true
         run: npm audit --prefix admin
 
+      - name: Install provider dependencies
+        run: npm ci --prefix provider --no-audit --no-fund
+
       - name: Dependency audit (provider)
-        continue-on-error: true
         run: npm audit --prefix provider
 
+      - name: Install mobile dependencies
+        run: npm ci --prefix mobileProject --no-audit --no-fund
+
       - name: Dependency audit (mobile)
-        continue-on-error: true
         run: npm audit --prefix mobileProject

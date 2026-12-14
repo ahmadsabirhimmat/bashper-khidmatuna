@@ -18,6 +18,7 @@ import { localize, districtLabel } from "@/src/utils/helpers";
 import type { EmergencyContact } from "@/src/utils/types";
 import { pullRefreshControl, usePullToRefresh } from "@/src/components/pullRefresh";
 import { useSafeLayout } from "@/src/theme/safeLayout";
+import { afterPaint } from "@/src/utils/afterPaint";
 import { Ionicons } from "@expo/vector-icons";
 
 // Props for the category contacts list, identified by category slug.
@@ -69,9 +70,12 @@ const CategoryScreen = ({ categoryId }: CategoryScreenProps) => {
   // Reloads contacts when the category, district filter, user, or location district changes.
   useEffect(() => {
     if (!user) {
-      return;
+      return undefined;
     }
-    fetchContacts(true);
+    // Deferred so the effect body starts no synchronous state update.
+    return afterPaint(() => {
+      void fetchContacts(true);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryId, selectedDistrict, user, userDistrict]);
 

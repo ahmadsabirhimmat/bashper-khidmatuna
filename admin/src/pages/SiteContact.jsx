@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchSiteContact, updateSiteContact } from '../api/site.js';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
 
 // Builds an empty English / Pashto / Dari string map for localized site-contact fields.
 const emptyLocalized = () => ({ en: '', ps: '', dr: '' });

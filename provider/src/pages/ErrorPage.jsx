@@ -1,5 +1,5 @@
 import { isRouteErrorResponse, NavLink, useNavigate, useRouteError } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
 
 const ErrorScreen = ({ isNotFound, message }) => {
     const navigate = useNavigate();

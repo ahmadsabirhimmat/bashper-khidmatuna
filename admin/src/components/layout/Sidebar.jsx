@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { pingHealth } from '../../api/health.js';
-import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useLanguage } from '../../context/useLanguage.js';
 import ThemeToggle from '../common/ThemeToggle.jsx';
 import BenawaLogo from '../common/BenawaLogo.jsx';
 import { DEVELOPER_CONTACT, PROVIDER_APP_URL } from '../../data/developer.js';

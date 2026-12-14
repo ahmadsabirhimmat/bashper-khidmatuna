@@ -3,7 +3,7 @@ import EmptyState from '../components/common/EmptyState.jsx';
 import ProviderImage from '../components/common/ProviderImage.jsx';
 import StatusBadge from '../components/common/StatusBadge.jsx';
 import { deleteProviderProfile, fetchProviders, reviewProviderStatus } from '../api/providers.js';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { useLanguage } from '../context/useLanguage.js';
 import { useDesktopTable } from '../hooks/useDesktopTable.js';
 
 // Service-type values used in the provider roster filter dropdown.

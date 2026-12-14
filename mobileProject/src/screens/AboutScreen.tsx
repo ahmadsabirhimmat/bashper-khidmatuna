@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -16,6 +16,7 @@ import BenawaUniversityCard from "@/src/components/BenawaUniversityCard";
 import { pullRefreshControl, usePullToRefresh } from "@/src/components/pullRefresh";
 import { cardShadow } from "@/src/theme/tokens";
 import { useSafeLayout } from "@/src/theme/safeLayout";
+import { afterPaint } from "@/src/utils/afterPaint";
 
 // About screen showing app mission, Benawa info, coverage stats, and developer contact.
 const AboutScreen = () => {
@@ -36,8 +37,15 @@ const AboutScreen = () => {
   // Error message when the about overview request fails.
   const [error, setError] = useState("");
 
+  // Latest translator, kept in a ref so a language change does not restart the fetch.
+  const translateRef = useRef(t);
+
+  useEffect(() => {
+    translateRef.current = t;
+  }, [t]);
+
   // Fetches about overview and Benawa content in parallel for this screen.
-  const loadAbout = async () => {
+  const loadAbout = useCallback(async () => {
     setLoading(true);
     setError("");
     setBenawaError("");
@@ -46,7 +54,7 @@ const AboutScreen = () => {
       const [data, university] = await Promise.all([
         fetchAboutOverview(),
         fetchBenawa().catch((err) => {
-          setBenawaError(err instanceof Error ? err.message : t("benawaError"));
+          setBenawaError(err instanceof Error ? err.message : translateRef.current("benawaError"));
           return null;
         }),
       ]);
@@ -57,15 +65,14 @@ const AboutScreen = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  // Loads about content once when the screen mounts.
-  useEffect(() => {
-    void loadAbout();
   }, []);
 
+  // Loads about content once when the screen mounts.
+  // Deferred so the effect body starts no synchronous state update.
+  useEffect(() => afterPaint(() => { void loadAbout(); }), [loadAbout]);
+
   // Pull-to-refresh handler that reloads about content.
-  const reloadAbout = useCallback(() => loadAbout(), []);
+  const reloadAbout = useCallback(() => loadAbout(), [loadAbout]);
   // Pull-to-refresh state wired to the about reload callback.
   const { refreshing, onRefresh } = usePullToRefresh(reloadAbout);
 

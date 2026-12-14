@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
-import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/useLanguage";
+import { useAuth } from "../context/useAuth";
 import { resendOtp, verifyOtp } from "../api/auth";
 import { OTP_FIELD_PROPS, digitsOnlyOtp, useWebOtpAutofill } from "../utils/otp";
 
